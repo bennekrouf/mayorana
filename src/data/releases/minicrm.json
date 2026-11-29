@@ -2,8 +2,22 @@
   "name": "minicrm",
   "product": "MiniCRM",
   "page": "https://mayorana.ch/en/apps/minicrm",
-  "generated_at": "2026-11-24T08:32:41Z",
+  "generated_at": "2026-11-27T20:41:26Z",
   "releases": [
+    {
+      "version": "0.1.12",
+      "tag": "v0.1.12",
+      "date": "2026-11-27",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Any line can now carry files: a document, an image, the copy for a post. Attach them with + Attach files in the line's editor, or drop them there; click one to open it in its usual app, or Show it in its folder. Files stay where they are, so a document you keep editing opens as it is now. One moved or deleted since stays on the line, marked Missing, until you remove it. This is separate from the video or post a line names from the media library.",
+            "Claude can attach files to a line when adding or updating it, take them off, and sees each line's files when it reads them."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.11",
       "tag": "v0.1.11",

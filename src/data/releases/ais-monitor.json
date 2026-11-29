@@ -2,8 +2,34 @@
   "name": "ais-monitor",
   "product": "AIS Monitor",
   "page": "https://mayorana.ch/en/apps/ais-monitor",
-  "generated_at": "2026-10-31T13:50:41Z",
+  "generated_at": "2026-11-27T08:38:07Z",
   "releases": [
+    {
+      "version": "0.3.48",
+      "tag": "v0.3.48",
+      "date": "2026-11-27",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "AIS Monitor can be used from Claude Desktop, Claude Code or Codex. The new **MCP** button, on the welcome screen and in the top bar, shows what to paste where. Claude can then read the connections you saved here: a Logic App's chains, workflows, runs and their actions, queues and dead letters, resource health, roles, function errors, settings drift and the month's cost. It only reads: starting or stopping an app, triggering a workflow, touching messages and changing settings stay in the window, and setting values are never shown to it."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.46",
+      "tag": "v0.3.46",
+      "date": "2026-11-25",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "The update banner now offers **Install & restart**. AIS Monitor downloads the new version, checks it against the published digest and signature, puts it in place of the one you are running and opens it again. Nothing is left in Downloads and there is no installer to click through. A copy that can't replace itself (for example one in a folder you can't write to) still gets the **Download** button, and if an install fails, the banner says why and lets you try again."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.3.45",
       "tag": "v0.3.45",

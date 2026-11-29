@@ -2,8 +2,21 @@
   "name": "ais-runner",
   "product": "AIS Runner",
   "page": "https://mayorana.ch/en/apps/ais-runner",
-  "generated_at": "2026-10-31T13:52:35Z",
+  "generated_at": "2026-11-27T08:48:59Z",
   "releases": [
+    {
+      "version": "0.5.67",
+      "tag": "v0.5.67",
+      "date": "2026-11-27",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "The update banner now offers **Install & restart**. AIS Runner downloads the new version, checks it against the published digest and signature, puts it in place of the one you are running and opens it again. Nothing is left in Downloads and there is no installer to click through. A copy that can't replace itself still gets the **Download** button, and if an install fails, the banner says why and lets you try again."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.5.66",
       "tag": "v0.5.66",

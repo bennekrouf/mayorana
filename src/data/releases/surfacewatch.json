@@ -2,8 +2,47 @@
   "name": "surfacewatch",
   "product": "SurfaceWatch",
   "page": "https://mayorana.ch/en/apps/surfacewatch",
-  "generated_at": "2026-11-24T08:25:59Z",
+  "generated_at": "2026-11-29T08:38:44Z",
   "releases": [
+    {
+      "version": "0.1.47",
+      "tag": "v0.1.47",
+      "date": "2026-11-29",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Added inline help popovers to explain features and their usage. These popovers appear next to features in the UI, providing a brief explanation of why the feature exists and how to use it."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.46",
+      "tag": "v0.1.46",
+      "date": "2026-11-29",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Clarifies that a 200 response to an OPTIONS request during unauthenticated checks is a normal CORS preflight and does not indicate unauthenticated data access. This helps in accurately interpreting the results of such checks."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.45",
+      "tag": "v0.1.45",
+      "date": "2026-11-28",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Added a new 'check' command to the CLI and a corresponding UI panel for active checks on targets. This allows users to run specific checks on targets, such as unauthenticated replay, CORS reflection, and security headers, and view the results in the UI."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.44",
       "tag": "v0.1.44",

@@ -2,8 +2,28 @@
   "name": "gitagent",
   "product": "GitAgent",
   "page": "https://mayorana.ch/en/apps/gitagent",
-  "generated_at": "2026-11-24T12:39:17Z",
+  "generated_at": "2026-11-26T04:41:03Z",
   "releases": [
+    {
+      "version": "0.1.202",
+      "tag": "v0.1.202",
+      "date": "2026-11-26",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The Branches window checks each branch's pull request as soon as it opens, instead of listing every branch as \"not checked\" until you click Run check."
+          ]
+        },
+        {
+          "heading": "Fixed",
+          "items": [
+            "A repository with a merge left open says \"unfinished merge or rebase\" in the list. It said \"unfinished rebase\" for a merge too.",
+            "A branch whose commits change no file against the base, such as one at `main` when `develop` already has everything `main` has, no longer offers \"Push N commits & open PR\". That pull request would have had no changes and could only be abandoned."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.201",
       "tag": "v0.1.201",

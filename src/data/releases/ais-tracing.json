@@ -2,8 +2,35 @@
   "name": "ais-tracing",
   "product": "AIS Tracing",
   "page": "https://mayorana.ch/en/apps/ais-tracing",
-  "generated_at": "2026-10-31T13:51:00Z",
+  "generated_at": "2026-11-27T09:21:10Z",
   "releases": [
+    {
+      "version": "0.1.33",
+      "tag": "v0.1.33",
+      "date": "2026-11-27",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Version 0.1.32 had no Windows download: its Windows build failed. This release brings the **MCP** button and **Install & restart** to Windows."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.32",
+      "tag": "v0.1.32",
+      "date": "2026-11-26",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "AIS Tracing can be used from Claude Desktop, Claude Code, Codex or VS Code. The new **MCP** button, on the welcome screen and in the top bar, adds it in one click. Claude can then list your Cosmos DB accounts, sample their containers, find the fields that link documents together and follow a value through them, as the window does. It only reads: granting the Data Reader role and error rules stay in the window.",
+            "The update banner now offers **Install & restart**. AIS Tracing downloads the new version, checks it, puts it in place of the one you are running and opens it again. A copy that can't replace itself still gets the **Download** button."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.31",
       "tag": "v0.1.31",

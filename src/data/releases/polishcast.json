@@ -2,8 +2,21 @@
   "name": "polishcast",
   "product": "PolishCast",
   "page": "https://mayorana.ch/en/apps/polishcast",
-  "generated_at": "2026-11-24T08:48:46Z",
+  "generated_at": "2026-11-25T22:31:49Z",
   "releases": [
+    {
+      "version": "0.1.72",
+      "tag": "v0.1.72",
+      "date": "2026-11-25",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "When an MP4 export finishes, a popup shows where the video was saved, with its full path, and buttons to show it in Finder (Explorer on Windows) or play it right away."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.71",
       "tag": "v0.1.71",

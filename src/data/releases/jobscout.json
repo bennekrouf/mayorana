@@ -2,8 +2,21 @@
   "name": "jobscout",
   "product": "JobScout",
   "page": "https://mayorana.ch/en/apps/jobscout",
-  "generated_at": "2026-11-24T08:51:41Z",
+  "generated_at": "2026-11-25T22:49:59Z",
   "releases": [
+    {
+      "version": "0.1.56",
+      "tag": "v0.1.56",
+      "date": "2026-11-25",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "The United States and Canada. Pick the American flag to search LinkedIn across the whole US, or the Canadian flag to search LinkedIn and Job Bank, the Government of Canada's job board, across all of Canada. Job Bank also lists postings from partner boards such as Talent.com and Indeed, with salaries where the employer gives them, and needs no key and no browser backend. Each country keeps its own jobs, watches, profile, last search and activity log, like every country."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.55",
       "tag": "v0.1.55",

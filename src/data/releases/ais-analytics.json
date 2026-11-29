@@ -2,8 +2,22 @@
   "name": "ais-analytics",
   "product": "AIS Analytics",
   "page": "https://mayorana.ch/en/apps/ais-analytics",
-  "generated_at": "2026-10-31T13:51:19Z",
+  "generated_at": "2026-11-27T09:32:06Z",
   "releases": [
+    {
+      "version": "0.1.38",
+      "tag": "v0.1.38",
+      "date": "2026-11-27",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "AIS Analytics can be used from Claude Desktop, Claude Code, Codex or VS Code. The new **MCP** button, on the welcome screen and in the top bar, adds it in one click. Claude can then list your Log Analytics workspaces, find the columns that tie a flow's steps together, follow a correlation id through them, and read the Signals, Logs and Issues tabs, as the window does. It only reads: granting the Reader role and error rules stay in the window.",
+            "The update banner now offers **Install & restart**. AIS Analytics downloads the new version, checks it, puts it in place of the one you are running and opens it again. A copy that can't replace itself still gets the **Download** button."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.37",
       "tag": "v0.1.37",
