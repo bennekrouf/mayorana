@@ -33,6 +33,8 @@ import { useAuth, type SignInProvider } from '@/providers/AuthProvider';
 import { getUserPrefs, isSignedIn, updateUserPrefs } from '@/lib/gateway';
 import { capture as captureAttribution, withAttribution } from '@/lib/attribution';
 import { park, takeParked } from '@/lib/parked';
+import { noteProductViewed, signInFor } from '@/lib/sign-in-context';
+import { usePathname } from 'next/navigation';
 import type { OS } from '@/data/tools';
 
 export interface DownloadRequest {
@@ -128,6 +130,13 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     captureAttribution();
   }, []);
 
+  // A product's page or panel (/apps/<slug>): remembered, so a sign-in from
+  // the header after closing it still says which product it followed.
+  const pathname = usePathname();
+  useEffect(() => {
+    if (pathname) noteProductViewed(pathname);
+  }, [pathname]);
+
   const deliver = useCallback(async (request: DownloadRequest, member: boolean) => {
     setBusy(true);
     if (member) {
@@ -182,6 +191,7 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     if (!pending) return;
     // Parked in case signing in leaves this page.
     stashPending(pending);
+    signInFor(pending.app, 'download');
     setBusy(true);
     const outcome = await signIn(provider);
     if (outcome === 'signed-in' && isSignedIn()) {

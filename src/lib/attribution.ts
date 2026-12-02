@@ -23,6 +23,8 @@ export interface Attribution {
   medium: string;
   /** utm_campaign, when the inbound link carried one. */
   campaign?: string;
+  /** The path of the first page they landed on, locale included. */
+  landing?: string;
   /** ISO date of first arrival. Not sent anywhere — kept so a stored value
    *  can be reasoned about if the format ever has to change. */
   at: string;
@@ -102,6 +104,7 @@ export function capture(): Attribution | null {
     source,
     medium,
     ...(campaign ? { campaign } : {}),
+    landing: window.location.pathname.slice(0, 200),
     at: new Date().toISOString(),
   };
 
