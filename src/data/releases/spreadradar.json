@@ -2,8 +2,21 @@
   "name": "spreadradar",
   "product": "SpreadRadar",
   "page": "https://mayorana.ch/en/apps/spreadradar",
-  "generated_at": "2026-11-24T08:51:36Z",
+  "generated_at": "2026-12-01T07:29:00Z",
   "releases": [
+    {
+      "version": "0.1.54",
+      "tag": "v0.1.54",
+      "date": "2026-12-01",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "SpreadRadar no longer follows the market in Claude sessions that aren't using it. Each session starts its own SpreadRadar server, and each one used to connect to every exchange and poll it for as long as the session stayed open, even if it was idle for days. Prices now start the first time a session asks for them and stop after 15 minutes without a question, so the first answer after a pause takes a few seconds longer, and a scan of new listings starts over."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.53",
       "tag": "v0.1.53",
