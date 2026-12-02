@@ -29,6 +29,7 @@ import {
 } from '@/lib/email-session';
 import { ProviderIcon } from '@/components/auth/ProviderIcon';
 import { reportSignIn } from '@/lib/sign-in-source';
+import { noteSignInStart } from '@/lib/sign-in-context';
 
 /** The sign-ins that go through Firebase. */
 const FIREBASE_PROVIDERS = ['google', 'github'] as const;
@@ -487,6 +488,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signIn = async (provider: SignInProvider): Promise<SignInOutcome> => {
+    // Which product this sign-in is for, kept until it is reported.
+    noteSignInStart();
     if (provider === 'email') {
       settleEmail('cancelled');
       setEmailOpen(true);

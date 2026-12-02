@@ -361,7 +361,7 @@ const RANGES: { label: string; key: string; days: number | null }[] = [
 const DEFAULT_RANGE = '7d';
 
 /** Rows the daily table shows before asking. */
-const DAILY_ROWS = 30;
+const DAILY_ROWS = 7;
 
 function inRange<T>(daily: Record<string, T>, days: number | null): [string, T][] {
   const all = Object.entries(daily ?? {}).sort((a, b) => a[0].localeCompare(b[0]));
@@ -374,12 +374,14 @@ function sumInto(target: Record<string, number>, source: Record<string, number> 
 
 function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="min-w-0 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 sm:p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-        {label}
-      </p>
-      <p className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tabular-nums">{value}</p>
-      {hint && <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{hint}</p>}
+    <div className="min-w-0 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 sm:px-4">
+      <div className="flex items-baseline justify-between gap-2">
+        <p className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+          {label}
+        </p>
+        <p className="shrink-0 text-lg sm:text-xl font-bold leading-tight text-gray-900 dark:text-white tabular-nums">{value}</p>
+      </div>
+      {hint && <p className="truncate text-[11px] leading-tight text-gray-500 dark:text-gray-400">{hint}</p>}
     </div>
   );
 }
@@ -436,7 +438,7 @@ function DailyTable({ daily }: { daily: Record<string, DayDetail> }) {
     <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
       <div className="px-4 sm:px-5 py-4 border-b border-gray-200 dark:border-slate-700">
         <h2 className="text-sm font-semibold text-gray-900 dark:text-white">
-          Daily ({rows.length} day{rows.length === 1 ? '' : 's'})
+          Daily ({visible.length} day{visible.length === 1 ? '' : 's'})
         </h2>
       </div>
       <div className="overflow-x-auto">
@@ -1037,7 +1039,7 @@ function StatsDashboard() {
         {stats && view && (
           <>
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-3">Desktop downloads</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-4">
               <Tile
                 label="Downloads"
                 value={view.totals.downloads.toLocaleString()}
@@ -1052,29 +1054,8 @@ function StatsDashboard() {
               />
             </div>
 
-            {view.perApp && view.perApp.length > 0 && <AppFunnel rows={view.perApp} />}
-
-            {chart.length > 0 && (
-              <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 sm:p-5 mb-6">
-                <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-                  Last {chart.length} day{chart.length === 1 ? '' : 's'}
-                </h2>
-                <Bars days={chart} value={(d) => d.total} heightClass="h-32" />
-              </div>
-            )}
-
             <div className="mb-6">
               <DailyTable daily={Object.fromEntries(view.days)} />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4 mb-4">
-              <Breakdown title="By app" data={view.byApp} />
-              <Breakdown title="By platform" data={view.byPlatform} />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4 mb-4">
-              <Breakdown title="By country" data={withCountryNames(view.byCountry)} />
-              <Breakdown title="Filtered out (bots / self)" data={stats.excluded_by_reason ?? {}} />
             </div>
 
             {/* The founding-users funnel: of the people who took a first
@@ -1109,6 +1090,27 @@ function StatsDashboard() {
                       <SiteCard key={name} name={name} site={site} rangeDays={rangeDays} />
                     ))}
                 </div>
+              </div>
+            )}
+
+            <div className="mb-4">
+              <Breakdown title="By country" data={withCountryNames(view.byCountry)} />
+            </div>
+
+            {view.perApp && view.perApp.length > 0 && <AppFunnel rows={view.perApp} />}
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+              <Breakdown title="By app" data={view.byApp} />
+              <Breakdown title="By platform" data={view.byPlatform} />
+              <Breakdown title="Filtered out (bots / self)" data={stats.excluded_by_reason ?? {}} />
+            </div>
+
+            {chart.length > 0 && (
+              <div className="rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 sm:p-5 mb-6">
+                <h2 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
+                  Last {chart.length} day{chart.length === 1 ? '' : 's'}
+                </h2>
+                <Bars days={chart} value={(d) => d.total} heightClass="h-32" />
               </div>
             )}
 
