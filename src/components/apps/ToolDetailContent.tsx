@@ -7,18 +7,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { ArrowLeft, ArrowRight, Check, Download, Github, Scale, Sparkles, Terminal } from 'lucide-react';
-import { McpInstall } from '@/components/apps/McpInstall';
-import { InstallCommands, type InstallRow } from '@/components/apps/InstallCommands';
-import {
-  hasPowershellInstall,
-  hasShellInstall,
-  powershellInstallCommand,
-  powershellInstallUrl,
-  shellInstallCommand,
-  shellInstallUrl,
-  showsInstallCommands,
-} from '@/lib/install-scripts';
+import { ArrowLeft, ArrowRight, Check, Download, Github, Scale, Sparkles } from 'lucide-react';
+import { ShareButtons } from '@/components/apps/ShareButtons';
+import { SITE_URL } from '@/lib/seo';
 import { ComparisonTable, type Comparison } from '@/components/ui/ComparisonTable';
 import {
   DataSourceBadge,
@@ -30,7 +21,6 @@ import {
   getRelatedTools,
   getToolBySlug,
   LICENCE_URL,
-  mcpInstallCommands,
   type DesktopToolConfig,
 } from '@/data/tools';
 import { getPostBySlug } from '@/lib/blog';
@@ -119,28 +109,6 @@ export async function ToolDetailContent({
     content;
   const inPanel = variant === 'panel';
 
-  // The one-line installers (src/lib/install-scripts.ts), labelled by the
-  // platforms this tool actually has builds for.
-  const hasMac = tool.downloads.some((d) => d.os === 'mac');
-  const hasLinux = tool.downloads.some((d) => d.os === 'linux');
-  const installRows: InstallRow[] = [
-    ...(showsInstallCommands(tool) && hasShellInstall(tool)
-      ? [{
-          label: t(hasMac && hasLinux ? 'install_unix' : hasMac ? 'install_mac' : 'install_linux'),
-          command: shellInstallCommand(tool.id),
-          scriptUrl: shellInstallUrl(tool.id),
-        }]
-      : []),
-    ...(showsInstallCommands(tool) && hasPowershellInstall(tool)
-      ? [{
-          label: t('install_windows'),
-          command: powershellInstallCommand(tool.id),
-          scriptUrl: powershellInstallUrl(tool.id),
-        }]
-      : []),
-  ];
-  const mcpCommands = mcpInstallCommands(tool, 'claude');
-
   // The page centres each section in the site container; the panel is already
   // narrow, so its sections just take an even gutter.
   const box = (maxWidth: string) => (inPanel ? 'px-6 sm:px-8' : `container ${maxWidth}`);
@@ -208,13 +176,11 @@ export async function ToolDetailContent({
             <p className="text-xs text-muted-foreground mt-1.5 max-w-2xl">{t('signing_note_mac')}</p>
           )}
 
-          {installRows.length > 0 && (
-            <InstallCommands
-              heading={t('install_heading')}
-              rows={installRows}
-              labels={{ copy: t('mcp_copy'), copied: t('mcp_copied'), view: t('install_view') }}
-            />
-          )}
+          <ShareButtons
+            url={`${SITE_URL}/${locale}/apps/${slug}`}
+            title={`${tool.name} — ${tagline}`}
+            labels={{ heading: t('share_heading'), x: t('share_x'), linkedin: t('share_linkedin'), copy: t('share_copy'), copied: t('share_copied') }}
+          />
 
           {statusNote && (
             <p className="mt-6 text-sm text-muted-foreground border-l-2 border-border pl-4">
@@ -274,7 +240,7 @@ export async function ToolDetailContent({
 
       {/* The second things to download, after the table rather than in the
           hero: the hero is kept short so the comparison is in view on arrival. */}
-      {(skillHref || tool.pro || mcpCommands.length > 0) && (
+      {(skillHref || tool.pro) && (
         <section className="pb-12 bg-background">
           <div className={`${box('max-w-4xl')} space-y-8`}>
             {skillHref && (
@@ -304,39 +270,6 @@ export async function ToolDetailContent({
                     <li>{t('skill_install_claude_code', { id: tool.id })}</li>
                   </ul>
                 </details>
-              </div>
-            )}
-
-            {mcpCommands.length > 0 && (
-              <div className="max-w-2xl rounded-xl border border-border bg-background/60 p-4">
-                <p className="flex items-center gap-2 text-sm font-semibold">
-                  <Terminal className="h-4 w-4 text-primary" />
-                  {t('mcp_heading')}
-                </p>
-                <div className="mt-3">
-                  <McpInstall
-                    clients={[
-                      {
-                        id: 'claude',
-                        label: 'Claude Code',
-                        body: t('mcp_body', { name: tool.name }),
-                        commands: mcpCommands,
-                      },
-                      {
-                        id: 'codex',
-                        label: 'Codex',
-                        body: t('mcp_body_codex', { name: tool.name }),
-                        commands: mcpInstallCommands(tool, 'codex'),
-                      },
-                    ]}
-                    labels={{
-                      os: { mac: 'macOS', windows: t('mcp_os_windows'), linux: 'Linux' },
-                      copy: t('mcp_copy'),
-                      copied: t('mcp_copied'),
-                    }}
-                  />
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">{t('mcp_note', { name: tool.name })}</p>
               </div>
             )}
 
