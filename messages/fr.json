@@ -2069,5 +2069,12 @@
       "app": "Application",
       "post": "Article"
     }
+  },
+  "consent": {
+    "title": "Cookies publicitaires",
+    "body": "Nous aimerions utiliser un cookie publicitaire Meta pour savoir quelles annonces amènent des visiteurs vers nos outils. Il reste désactivé tant que vous ne l'activez pas, et rien d'autre sur ce site ne vous suit.",
+    "accept": "Accepter",
+    "refuse": "Refuser",
+    "privacy_link": "Politique de confidentialité"
   }
 }

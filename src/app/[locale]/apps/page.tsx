@@ -11,6 +11,7 @@ import {
   appI18nKey,
   desktopToolsConfig,
   hasReleaseNotes,
+  toolLogo,
   type DataSource,
   type DownloadLink,
   type Status,
@@ -35,6 +36,8 @@ interface Tool {
   status: Status;
   tags: string[];
   icon?: React.ReactNode;
+  /** The app's own logo (an image path); shown instead of `icon`. */
+  logo?: string;
   /** Optional schema shown in the space between the tags and the action. */
   visual?: React.ReactNode;
   dataSource?: DataSource;
@@ -185,7 +188,16 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
         {/* Logo and name share the row, like the name alone on the other
             cards, rather than a large logo pushing the name to a line below. */}
         <div className="flex items-center gap-2.5 min-w-0">
-          {tool.icon && (
+          {tool.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={tool.logo}
+              alt=""
+              width={40}
+              height={40}
+              className="shrink-0 w-10 h-10 rounded-xl"
+            />
+          ) : tool.icon && (
             <div className="shrink-0 p-2 bg-primary/10 rounded-full text-primary">
               {tool.icon}
             </div>
@@ -265,6 +277,7 @@ export default function AppsPage() {
       status: app.status,
       tags: app.tags,
       dataSource: app.dataSource,
+      logo: toolLogo[app.id],
       action: { kind: 'downloads', app: app.id, appName: app.name, downloads: app.downloads },
       detailHref: getLocalizedPath(locale, `/apps/${app.id}`),
       releasesHref: hasReleaseNotes(app.id)

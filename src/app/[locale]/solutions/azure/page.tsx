@@ -4,7 +4,7 @@ import LayoutTemplate from '@/components/layout/LayoutTemplate';
 import { ArrowRight, Check, ExternalLink, PlayCircle, Share2, Search, Scale, Sparkles } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { getLocalizedPath } from '@/lib/i18n-utils';
-import { aisTools, appI18nKey, hasReleaseNotes } from '@/data/tools';
+import { aisTools, appI18nKey, hasReleaseNotes, toolLogo } from '@/data/tools';
 import { DataSourceBadge, DownloadButtons } from '@/components/ui/ToolVisuals';
 
 // The three frictions, paired with the icon that stands for the fix. Order
@@ -117,14 +117,26 @@ export default async function AzureSolutionsPage({ params }: Props) {
                 className={`rise-in-view scroll-mt-24 rounded-2xl border border-border bg-background p-6 flex flex-col ${tool.dataSource?.borderClass ?? ''}`}
               >
                 <div className="flex items-start justify-between mb-3 gap-2">
-                  <h3 className="text-xl font-bold text-primary">
-                    <Link
-                      href={getLocalizedPath(locale, `/apps/${tool.id}`)}
-                      className="hover:underline underline-offset-4"
-                    >
-                      {tool.name}
-                    </Link>
-                  </h3>
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {toolLogo[tool.id] && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={toolLogo[tool.id]}
+                        alt=""
+                        width={40}
+                        height={40}
+                        className="shrink-0 w-10 h-10 rounded-xl"
+                      />
+                    )}
+                    <h3 className="text-xl font-bold text-primary">
+                      <Link
+                        href={getLocalizedPath(locale, `/apps/${tool.id}`)}
+                        className="hover:underline underline-offset-4"
+                      >
+                        {tool.name}
+                      </Link>
+                    </h3>
+                  </div>
                   {tool.dataSource && <DataSourceBadge dataSource={tool.dataSource} />}
                 </div>
 

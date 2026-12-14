@@ -1,7 +1,19 @@
+'use client';
+
 import React from 'react';
 import LayoutTemplate from '@/components/layout/LayoutTemplate';
+import { clearConsent } from '@/lib/consent';
 
 const link = 'text-primary hover:underline';
+
+// Forgetting the stored answer is all this can do from here: a pixel already
+// running stays until the page is replaced, so the reload is part of the fix,
+// not a nicety.
+function resetConsent(e: React.MouseEvent) {
+  e.preventDefault();
+  clearConsent();
+  window.location.reload();
+}
 
 export default function PrivacyEn() {
   return (
@@ -202,7 +214,11 @@ export default function PrivacyEn() {
                   <li>The channel that first brought you to the site (see above)</li>
                   <li>Your sign-in session, if you sign in</li>
                 </ul>
-                <p className="mt-4">We do not use advertising cookies or third-party tracking.</p>
+                <p className="mt-4">
+                  We set no advertising cookie unless you accept one &mdash; see{' '}
+                  <a href="#advertising-cookies" className={link}>Advertising Cookies</a> below. Nothing else on
+                  this site tracks you across other websites.
+                </p>
               </section>
 
               <section>
@@ -258,6 +274,37 @@ export default function PrivacyEn() {
                   Mayorana&apos;s site and tools are meant for adults and professionals, not for children. We do not
                   knowingly collect personal data from anyone under 16. If you believe a child has given us personal data,
                   write to contact@mayorana.ch and we will delete it.
+                </p>
+              </section>
+
+              <section id="advertising-cookies">
+                <h2 className="text-2xl font-semibold mb-4">Advertising Cookies</h2>
+                <p>
+                  If you agree to it, we load the Meta (Facebook) advertising pixel. It tells us which of our ads
+                  brought someone to the site and whether they went on to download a tool &mdash; we send Meta the name
+                  of the build downloaded and the operating system, never your name or your email address.
+                </p>
+                <p className="mt-4">
+                  It is off until you press &laquo;&nbsp;Accept&nbsp;&raquo; on the banner, and refusing is one click
+                  with no consequence: nothing on the site changes. The pixel sets cookies and sends your IP address
+                  and browser details to Meta Platforms, Inc. in the United States, which is why we ask first. Meta
+                  uses that data for its own purposes as well as ours; their{' '}
+                  <a
+                    href="https://www.facebook.com/privacy/policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={link}
+                  >
+                    privacy policy
+                  </a>{' '}
+                  covers that.
+                </p>
+                <p className="mt-4">
+                  To change your mind,{' '}
+                  <a href="#" onClick={resetConsent} className={link}>
+                    reset your choice
+                  </a>{' '}
+                  and the banner will ask again. Nothing else on this site tracks you across other websites.
                 </p>
               </section>
 
