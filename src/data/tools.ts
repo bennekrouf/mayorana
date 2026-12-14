@@ -523,6 +523,25 @@ export const appI18nKey: Record<string, string> = {
   minicrm: 'minicrm',
 };
 
+// Each app's own icon, copied from its repository (assets/icon.svg, or
+// crates/app/assets/icon.svg) into public/image/logos. ShipScreen has no SVG,
+// so its 1024px icon.png is scaled down to 256px.
+export const toolLogo: Record<string, string> = {
+  'ais-runner': '/image/logos/ais-runner.svg',
+  'ais-monitor': '/image/logos/ais-monitor.svg',
+  'ais-tracing': '/image/logos/ais-tracing.svg',
+  'ais-analytics': '/image/logos/ais-analytics.svg',
+  publishkit: '/image/logos/publishkit.svg',
+  shipscreen: '/image/logos/shipscreen.png',
+  gitagent: '/image/logos/gitagent.svg',
+  trackcut: '/image/logos/trackcut.svg',
+  spreadradar: '/image/logos/spreadradar.svg',
+  polishcast: '/image/logos/polishcast.svg',
+  jobscout: '/image/logos/jobscout.svg',
+  surfacewatch: '/image/logos/surfacewatch.svg',
+  minicrm: '/image/logos/minicrm.svg',
+};
+
 // The Azure Integration Suite, in the order the Solutions page presents them:
 // develop locally → see how workflows connect → trace one value through them.
 export const AIS_TOOL_IDS = ['ais-runner', 'ais-monitor', 'ais-tracing', 'ais-analytics'] as const;

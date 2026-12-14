@@ -1,7 +1,19 @@
+'use client';
+
 import React from 'react';
 import LayoutTemplate from '@/components/layout/LayoutTemplate';
+import { clearConsent } from '@/lib/consent';
 
 const link = 'text-primary hover:underline';
+
+// Oublier la réponse enregistrée est tout ce qui peut se faire ici : un pixel
+// déjà chargé reste en place jusqu'au remplacement de la page, d'où le
+// rechargement.
+function resetConsent(e: React.MouseEvent) {
+  e.preventDefault();
+  clearConsent();
+  window.location.reload();
+}
 
 export default function PrivacyFr() {
   return (
@@ -222,7 +234,11 @@ export default function PrivacyFr() {
                   <li>Le canal qui vous a amené sur le site la première fois (voir ci-dessus)</li>
                   <li>Votre session de connexion, si vous vous connectez</li>
                 </ul>
-                <p className="mt-4">Nous n&apos;utilisons ni cookies publicitaires ni suivi par des tiers.</p>
+                <p className="mt-4">
+                  Nous ne déposons aucun cookie publicitaire sans votre accord &mdash; voir{' '}
+                  <a href="#advertising-cookies" className={link}>Cookies publicitaires</a> ci-dessous. Rien d&apos;autre
+                  sur ce site ne vous suit d&apos;un site à l&apos;autre.
+                </p>
               </section>
 
               <section>
@@ -278,6 +294,39 @@ export default function PrivacyFr() {
                   Le site et les outils Mayorana s&apos;adressent aux adultes et aux professionnels, pas aux enfants. Nous ne
                   collectons pas sciemment de données personnelles de personnes de moins de 16 ans. Si vous pensez qu&apos;un
                   enfant nous a transmis des données personnelles, écrivez à contact@mayorana.ch et nous les supprimerons.
+                </p>
+              </section>
+
+              <section id="advertising-cookies">
+                <h2 className="text-2xl font-semibold mb-4">Cookies publicitaires</h2>
+                <p>
+                  Si vous l&apos;acceptez, nous chargeons le pixel publicitaire de Meta (Facebook). Il nous indique
+                  quelles de nos annonces ont amené quelqu&apos;un sur le site et si cette personne a ensuite
+                  téléchargé un outil &mdash; nous transmettons à Meta le nom du logiciel téléchargé et le système
+                  d&apos;exploitation, jamais votre nom ni votre adresse e-mail.
+                </p>
+                <p className="mt-4">
+                  Il reste inactif tant que vous n&apos;avez pas cliqué sur &laquo;&nbsp;Accepter&nbsp;&raquo; sur la
+                  bannière, et refuser ne coûte qu&apos;un clic, sans conséquence&nbsp;: rien ne change sur le site. Le
+                  pixel dépose des cookies et transmet votre adresse IP et des informations sur votre navigateur à Meta
+                  Platforms, Inc. aux États-Unis, raison pour laquelle nous demandons d&apos;abord. Meta utilise ces
+                  données à ses propres fins autant qu&apos;aux nôtres&nbsp;; sa{' '}
+                  <a
+                    href="https://www.facebook.com/privacy/policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={link}
+                  >
+                    politique de confidentialité
+                  </a>{' '}
+                  s&apos;applique.
+                </p>
+                <p className="mt-4">
+                  Pour revenir sur votre choix,{' '}
+                  <a href="#" onClick={resetConsent} className={link}>
+                    réinitialisez-le
+                  </a>{' '}
+                  et la bannière vous le redemandera.
                 </p>
               </section>
 

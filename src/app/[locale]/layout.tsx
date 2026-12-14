@@ -46,6 +46,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+import ConsentBanner from '@/components/ConsentBanner';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { DownloadGateProvider } from '@/providers/DownloadGateProvider';
 import { ReadProgressProvider } from '@/providers/ReadProgressProvider';
@@ -121,6 +122,9 @@ export default async function LocaleLayout({
               <DownloadGateProvider>
                 <ReadProgressProvider>
                   {children}
+                  {/* Renders nothing unless an advertising pixel is
+                      configured and the visitor has not yet answered. */}
+                  <ConsentBanner />
                 </ReadProgressProvider>
               </DownloadGateProvider>
             </AuthProvider>

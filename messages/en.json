@@ -2068,5 +2068,12 @@
       "app": "App",
       "post": "Article"
     }
+  },
+  "consent": {
+    "title": "Cookies for advertising",
+    "body": "We would like to use a Meta advertising cookie to see which ads bring people to our tools. It is off unless you turn it on, and nothing else on this site tracks you.",
+    "accept": "Accept",
+    "refuse": "Refuse",
+    "privacy_link": "Privacy policy"
   }
 }

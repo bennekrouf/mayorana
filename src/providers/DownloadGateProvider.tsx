@@ -32,6 +32,7 @@ import { getLocalizedPath } from '@/lib/i18n-utils';
 import { useAuth, type SignInProvider } from '@/providers/AuthProvider';
 import { getUserPrefs, isSignedIn, updateUserPrefs } from '@/lib/gateway';
 import { capture as captureAttribution, withAttribution } from '@/lib/attribution';
+import { trackDownload } from '@/lib/meta-pixel';
 import { park, takeParked } from '@/lib/parked';
 import { noteProductViewed, signInFor } from '@/lib/sign-in-context';
 import { usePathname } from 'next/navigation';
@@ -76,9 +77,15 @@ const takePending = () => takeParked<DownloadRequest>(PENDING_KEY);
  *  download we can follow up on; the stats script counts the split. The utm_*
  *  pair says which channel first brought this person to the site — see
  *  src/lib/attribution.ts for why it cannot be read off the request itself. */
-function navigateToBuild(href: string, member: boolean) {
+function navigateToBuild(href: string, member: boolean, request?: DownloadRequest) {
   const url = new URL(withAttribution(href));
   if (member) url.searchParams.set('src', 'member');
+  // The advertising conversion, if the visitor agreed to one. Every download
+  // on the site goes through here, which is the only reason one call covers
+  // them all. A no-op without consent, and it never carries who they are —
+  // only which build. Fired before the navigation: `fbq` posts an image
+  // request synchronously, so leaving the page straight after is fine.
+  if (request) trackDownload({ app: request.app, os: request.os });
   window.location.href = url.toString();
 }
 
@@ -144,14 +151,14 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
       // the person is waiting on a click.
       await Promise.race([recordDownload(request), new Promise((r) => setTimeout(r, 2500))]);
     }
-    navigateToBuild(request.href, member);
+    navigateToBuild(request.href, member, request);
     setPending(null);
     setBusy(false);
   }, []);
 
   const requestDownload = useCallback((request: DownloadRequest) => {
     if (!enabled) {
-      navigateToBuild(request.href, false);
+      navigateToBuild(request.href, false, request);
       return;
     }
     if (user) {

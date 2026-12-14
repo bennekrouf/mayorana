@@ -21,6 +21,7 @@ import {
   getRelatedTools,
   getToolBySlug,
   LICENCE_URL,
+  toolLogo,
   type DesktopToolConfig,
 } from '@/data/tools';
 import { getPostBySlug } from '@/lib/blog';
@@ -160,11 +161,23 @@ export async function ToolDetailContent({
             )}
           </div>
 
-          {inPanel ? (
-            <h2 className="text-3xl font-bold mb-3">{tool.name}</h2>
-          ) : (
-            <h1 className="text-4xl font-bold mb-3">{tool.name}</h1>
-          )}
+          <div className="flex items-center gap-4 mb-3">
+            {toolLogo[tool.id] && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={toolLogo[tool.id]}
+                alt=""
+                width={56}
+                height={56}
+                className="shrink-0 w-14 h-14 rounded-2xl"
+              />
+            )}
+            {inPanel ? (
+              <h2 className="text-3xl font-bold">{tool.name}</h2>
+            ) : (
+              <h1 className="text-4xl font-bold">{tool.name}</h1>
+            )}
+          </div>
           <p className="text-xl text-muted-foreground mb-6">{tagline}</p>
           <p className="text-base text-muted-foreground mb-8 max-w-3xl">{shortDescription}</p>
 
