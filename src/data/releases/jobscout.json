@@ -2,8 +2,47 @@
   "name": "jobscout",
   "product": "JobScout",
   "page": "https://mayorana.ch/en/apps/jobscout",
-  "generated_at": "2026-11-25T22:49:59Z",
+  "generated_at": "2026-12-15T19:53:03Z",
   "releases": [
+    {
+      "version": "0.1.59",
+      "tag": "v0.1.59",
+      "date": "2026-12-15",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "On Windows, a search through the Camoufox backend no longer fails with \"helper exited\" when Python was installed the usual way. JobScout now starts `python`, the command you installed Camoufox with, instead of `python3`, which on Windows is only a shortcut to the Microsoft Store. Settings saved with `python3` are fixed too."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.58",
+      "tag": "v0.1.58",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Build and packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.57",
+      "tag": "v0.1.57",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds JobScout to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.56",
       "tag": "v0.1.56",

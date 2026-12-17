@@ -2,8 +2,60 @@
   "name": "gitagent",
   "product": "GitAgent",
   "page": "https://mayorana.ch/en/apps/gitagent",
-  "generated_at": "2026-11-29T16:45:25Z",
+  "generated_at": "2026-12-14T21:55:01Z",
   "releases": [
+    {
+      "version": "0.1.207",
+      "tag": "v0.1.207",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Build and packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.206",
+      "tag": "v0.1.206",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds GitAgent to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.205",
+      "tag": "v0.1.205",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "The Branches panel now offers a **Run** button for the Azure sign-in when checking pull requests fails because the Azure CLI is not signed in. The panel used to print the CLI's own wall of text and leave you to retype the command in a terminal; the button signs in through the browser and re-checks the branches on its own. The main view already worked this way."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.204",
+      "tag": "v0.1.204",
+      "date": "2026-12-05",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "A release script that insists your branch match origin no longer leaves you stuck after GitAgent has committed the release notes: the failed step now offers to push them and release again."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.203",
       "tag": "v0.1.203",

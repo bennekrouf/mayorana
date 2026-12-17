@@ -2,8 +2,21 @@
   "name": "surfacewatch",
   "product": "SurfaceWatch",
   "page": "https://mayorana.ch/en/apps/surfacewatch",
-  "generated_at": "2026-11-29T08:38:44Z",
+  "generated_at": "2026-12-14T18:58:01Z",
   "releases": [
+    {
+      "version": "0.1.48",
+      "tag": "v0.1.48",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds SurfaceWatch to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.47",
       "tag": "v0.1.47",

@@ -2,8 +2,177 @@
   "name": "ais-monitor",
   "product": "AIS Monitor",
   "page": "https://mayorana.ch/en/apps/ais-monitor",
-  "generated_at": "2026-11-27T08:38:07Z",
+  "generated_at": "2026-12-16T14:55:05Z",
   "releases": [
+    {
+      "version": "0.3.60",
+      "tag": "v0.3.60",
+      "date": "2026-12-16",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.59",
+      "tag": "v0.3.59",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The top bar now keeps all controls on one line when the window is wide, and wraps entire buttons or badges to the next row when it is narrow, so labels never break mid-word."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.58",
+      "tag": "v0.3.58",
+      "date": "2026-12-11",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "The start screen no longer stays on **Checking Azure login...** forever when a sign-in is abandoned or fails. It says it is waiting for your browser, then offers **Connect to Azure** again if nothing happened within two minutes."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.57",
+      "tag": "v0.3.57",
+      "date": "2026-12-10",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "A **Sign in again** button appears when Azure reports an expired token, so you can re-authenticate without leaving the app. The button is disabled while the sign-in is in progress."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.56",
+      "tag": "v0.3.56",
+      "date": "2026-12-10",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The **MCP** button now sets things up for you. It lists Claude Desktop, Claude Code, Codex and VS Code with what each one has, and **Add** or **Remove** connects AIS Monitor in one click, with nothing to copy into a config file or a terminal."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.55",
+      "tag": "v0.3.55",
+      "date": "2026-12-10",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "The **Replication** tab refreshes itself: every minute by default, or every 30 seconds or 5 minutes, while the tab is on screen. **Auto** turns it off, and it pauses on its own after a failed read rather than repeating it. The header shows when the tab last read the monitor, next to \"Last check\", which is when the monitor itself last ran."
+          ]
+        },
+        {
+          "heading": "Changed",
+          "items": [
+            "Refreshing the **Replication** tab is much lighter: it only asks for the monitor's checks written since the last read, instead of listing its whole history each time."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.54",
+      "tag": "v0.3.54",
+      "date": "2026-12-10",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "The \"latest\" download links on mayorana.ch no longer break when one platform fails to build in a release: such a release is published at its own version's links only, and \"latest\" keeps serving the previous complete release. Version 0.3.52 had left the macOS download returning an error until the next release."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.53",
+      "tag": "v0.3.53",
+      "date": "2026-12-10",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Sample payloads suggested when triggering a workflow, and the filename example when announcing a file, now use neutral example values (`com.example.event`, `ERP`, `ACME.IMPORT.…`)."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.52",
+      "tag": "v0.3.52",
+      "date": "2026-12-09",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The **Replication** tab is no longer tied to one ERP: it shows any SQL Server replication whose monitor writes the row format now documented in the repository, so the tab can be used beyond the setup it was built for.",
+            "Profiles get three replication settings: the monitor's table, when its name is not `health_replication_db`; how many minutes without a new check before the monitor is called silent, for monitors that run less often than every few minutes; and a switch to hide the Replication tab for profiles with no replication to watch."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.51",
+      "tag": "v0.3.51",
+      "date": "2026-12-09",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "A **Replication** tab (🔁) shows the health of the Sage X3 replication as its Fabric monitor last recorded it: overall status, how long ago the check ran, latency of each subscription against its threshold, last sync, tables that failed or whose row counts drift from the source, and the latest distribution activity. There is nothing to configure: the tab looks for the monitor in the Fabric workspaces you can see, takes the one matching the profile's environment (prd, stg, dev) and remembers it in the profile; when none matches, it lists what it found and you pick one. The data is read from the Lakehouse's OneLake files, never its SQL endpoint, and needs the Viewer role on the Fabric workspace. A monitor that has gone quiet is called out, so an old \"healthy\" is not mistaken for a current one."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.50",
+      "tag": "v0.3.50",
+      "date": "2026-12-09",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Clicking a function's error count in the **Functions** tab now groups its failed runs by cause first: the last warning or exception each run logged, with numbers and ids masked so repeats of the same problem add up. Each cause shows how many runs failed that way, when, and the last time, and opens the logs of one such run. Use it to tell a function that keeps hitting the same wall apart from one failing for many different reasons."
+          ]
+        },
+        {
+          "heading": "Fixed",
+          "items": [
+            "Queue counts, Service Bus actions, Event Grid, Function Apps and Application Insights now always look in the subscription of the profile you opened. They used to follow whichever subscription the Azure CLI had last been switched to, and failed with \"Resource group could not be found\" when that was a different one. Comparing Event Grid with a profile on another subscription now works too."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.49",
+      "tag": "v0.3.49",
+      "date": "2026-12-04",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "**Link apps** joins other Logic Apps of the subscription to the one you opened, so a chain that sends to a queue in one app and is read in another shows as a single chain."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.3.48",
       "tag": "v0.3.48",

@@ -2,8 +2,34 @@
   "name": "publishkit",
   "product": "PublishKit",
   "page": "https://mayorana.ch/en/apps/publishkit",
-  "generated_at": "2026-11-24T08:48:08Z",
+  "generated_at": "2026-12-15T08:31:16Z",
   "releases": [
+    {
+      "version": "0.1.70",
+      "tag": "v0.1.70",
+      "date": "2026-12-15",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Build and packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.69",
+      "tag": "v0.1.69",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds PublishKit to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.68",
       "tag": "v0.1.68",

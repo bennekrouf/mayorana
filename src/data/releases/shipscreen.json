@@ -2,8 +2,34 @@
   "name": "shipscreen",
   "product": "ShipScreen",
   "page": "https://mayorana.ch/en/apps/shipscreen",
-  "generated_at": "2026-11-24T11:42:38Z",
+  "generated_at": "2026-12-14T21:09:49Z",
   "releases": [
+    {
+      "version": "0.1.77",
+      "tag": "v0.1.77",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Build and packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.76",
+      "tag": "v0.1.76",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds ShipScreen to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.75",
       "tag": "v0.1.75",

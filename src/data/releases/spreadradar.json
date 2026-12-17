@@ -2,8 +2,21 @@
   "name": "spreadradar",
   "product": "SpreadRadar",
   "page": "https://mayorana.ch/en/apps/spreadradar",
-  "generated_at": "2026-12-01T07:29:00Z",
+  "generated_at": "2026-12-14T14:41:45Z",
   "releases": [
+    {
+      "version": "0.1.55",
+      "tag": "v0.1.55",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds SpreadRadar to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.54",
       "tag": "v0.1.54",

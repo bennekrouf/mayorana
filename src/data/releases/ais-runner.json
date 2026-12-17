@@ -2,8 +2,47 @@
   "name": "ais-runner",
   "product": "AIS Runner",
   "page": "https://mayorana.ch/en/apps/ais-runner",
-  "generated_at": "2026-11-27T08:48:59Z",
+  "generated_at": "2026-12-14T21:44:31Z",
   "releases": [
+    {
+      "version": "0.5.70",
+      "tag": "v0.5.70",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Release pipeline only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.5.69",
+      "tag": "v0.5.69",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The **MCP** button now sets things up for you. It lists Claude Desktop, Claude Code, Codex and VS Code with what each one has, and **Add** or **Remove** connects AIS Runner in one click, with nothing to copy into a config file or a terminal."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.5.68",
+      "tag": "v0.5.68",
+      "date": "2026-12-13",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The **MCP** button now sets things up for you. It lists Claude Desktop, Claude Code, Codex and VS Code with what each one has, and **Add** or **Remove** connects AIS Runner in one click, with nothing to copy into a config file or a terminal."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.5.67",
       "tag": "v0.5.67",

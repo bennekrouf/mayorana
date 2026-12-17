@@ -2,8 +2,74 @@
   "name": "polishcast",
   "product": "PolishCast",
   "page": "https://mayorana.ch/en/apps/polishcast",
-  "generated_at": "2026-11-25T22:31:49Z",
+  "generated_at": "2026-12-14T21:28:22Z",
   "releases": [
+    {
+      "version": "0.1.77",
+      "tag": "v0.1.77",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Build and packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.76",
+      "tag": "v0.1.76",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "The MCP window now adds PolishCast to Cursor and Hermes too, beside ChatGPT (through Codex), Claude and Claude Code, and says why Grok Bot can't reach it: Grok Bot runs on a computer of its own in the cloud. VS Code is no longer listed."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.75",
+      "tag": "v0.1.75",
+      "date": "2026-12-03",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "When PolishCast restarts itself after it stops responding, it now waits until any export, transcription, video import or file shrinking has finished.",
+            "On Windows, that restart no longer risks leaving PolishCast closed."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.74",
+      "tag": "v0.1.74",
+      "date": "2026-12-03",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "A new toggle in Settings lets you turn the microphone on or off before you record. Turn it off to keep room noise out of your take."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.73",
+      "tag": "v0.1.73",
+      "date": "2026-12-02",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "If the app ever freezes while hidden in the menu bar, it now restarts itself automatically after 45 seconds of silence. Error messages for folder creation or recording failures also show the window so you can see them."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.72",
       "tag": "v0.1.72",

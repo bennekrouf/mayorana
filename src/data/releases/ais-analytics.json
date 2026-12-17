@@ -2,8 +2,34 @@
   "name": "ais-analytics",
   "product": "AIS Analytics",
   "page": "https://mayorana.ch/en/apps/ais-analytics",
-  "generated_at": "2026-11-27T09:32:06Z",
+  "generated_at": "2026-12-16T14:49:59Z",
   "releases": [
+    {
+      "version": "0.1.40",
+      "tag": "v0.1.40",
+      "date": "2026-12-16",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.39",
+      "tag": "v0.1.39",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "Packaging only — no user-visible change."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.38",
       "tag": "v0.1.38",
