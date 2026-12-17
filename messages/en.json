@@ -1990,7 +1990,8 @@
       "track": "Learning path",
       "app": "App",
       "post": "Article"
-    }
+    },
+    "close": "Close (Esc)"
   },
   "consent": {
     "title": "Cookies for advertising",
