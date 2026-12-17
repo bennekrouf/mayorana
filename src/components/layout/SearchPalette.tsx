@@ -10,13 +10,13 @@
 // question to /api/ask and shows the answer, with its sources, in place of
 // the results.
 //
-// Keyboard first: arrows move, Enter opens, Escape closes (or goes back from
-// an answer). The input is a combobox driving a listbox, so a screen reader
+// Keyboard first: arrows move, Enter opens, Escape closes from anywhere in
+// the palette, answer included; the × in the header closes it too. The input is a combobox driving a listbox, so a screen reader
 // announces the highlighted row as the arrows move.
 
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { FiArrowLeft, FiMessageCircle, FiSearch } from 'react-icons/fi';
+import { FiArrowLeft, FiMessageCircle, FiSearch, FiX } from 'react-icons/fi';
 import { useLocale, useTranslations } from 'next-intl';
 import { loadSearchIndex, search, type SearchIndex, type SearchItem } from '@/lib/search-client';
 
@@ -90,6 +90,11 @@ export function SearchPalette() {
         e.preventDefault();
         if (open) close();
         else show();
+      } else if (e.key === 'Escape' && open) {
+        // On the document, so it works wherever focus is: in the answer, on a
+        // source link, or nowhere after a click on the text.
+        e.preventDefault();
+        close();
       } else if (e.key === '/' && !open && !isTyping(e.target)) {
         e.preventDefault();
         show();
@@ -146,12 +151,6 @@ export function SearchPalette() {
   };
 
   const onInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      if (answer.kind !== 'none') backToResults();
-      else close();
-      return;
-    }
     if (answer.kind !== 'none') return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -213,6 +212,15 @@ export function SearchPalette() {
                 aria-autocomplete="list"
                 className="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
               />
+              <button
+                type="button"
+                onClick={close}
+                aria-label={t('close')}
+                title={t('close')}
+                className="-mr-1 shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              >
+                <FiX className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="max-h-[60vh] overflow-y-auto p-2">
