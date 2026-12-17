@@ -293,12 +293,8 @@
     "cancel": "Annuler"
   },
   "apps": {
-    "mcp_site_heading": "Posez vos questions sur ces applications à votre assistant IA",
-    "mcp_site_body": "Ajoutez le serveur MCP de Mayorana : Claude ou Codex peuvent alors chercher parmi les applications, lire leurs pages et notes de version, et comparer les offres pour vous. En lecture seule, sans compte.",
-    "mcp_site_claude": "Claude Code",
-    "mcp_site_codex": "Codex",
     "page_title": "Apps & Outils",
-    "page_subtitle": "api0 pour les agents IA, et des outils de bureau natifs pour Git et plus encore. Tous écrits en Rust.",
+    "page_subtitle": "Des applications de bureau et web pour le travail de tous les jours. Toutes écrites en Rust.",
     "tools_heading": "Tous les outils",
     "filter_all": "Tous",
     "download_label": "Télécharger",
