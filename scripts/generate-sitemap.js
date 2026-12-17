@@ -22,8 +22,6 @@ const PAGE_DIR = 'src/app/[locale]';
 // `sources` date the page's <lastmod>: the last commit touching them.
 const STATIC_PAGES = [
   { path: '', changefreq: 'weekly', priority: '1.0', sources: [`${PAGE_DIR}/page.tsx`, 'src/components/home'] },
-  { path: '/solutions/azure', changefreq: 'weekly', priority: '0.9', sources: [`${PAGE_DIR}/solutions/azure`] },
-  { path: '/solutions/ai-agents', changefreq: 'weekly', priority: '0.9', sources: [`${PAGE_DIR}/solutions/ai-agents`] },
   { path: '/apps', changefreq: 'weekly', priority: '0.9', sources: [`${PAGE_DIR}/apps/page.tsx`, 'src/data/tools.ts'] },
   { path: '/pricing', changefreq: 'monthly', priority: '0.8', sources: [`${PAGE_DIR}/pricing`, 'src/components/pricing'] },
   { path: '/founding', changefreq: 'monthly', priority: '0.6', sources: [`${PAGE_DIR}/founding`] },

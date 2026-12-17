@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ExternalLink, ArrowRight, Check } from 'lucide-react';
+import { ExternalLink, ArrowRight, Check, Building2, Wrench } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { getLocalizedPath } from '@/lib/i18n-utils';
 import { desktopToolsConfig, appI18nKey } from '@/data/tools';
@@ -17,12 +17,19 @@ const API0_ARCHITECTURE_URL = 'https://api0.ai/blog/how-api0-works';
 // take their one-liner from the shared `apps` namespace.
 const SELECTED_TOOL_IDS = ['ais-runner', 'ais-monitor', 'gitagent'] as const;
 
+// One card per buyer, each tied to the channel that buyer already uses. Channel
+// names are brands, so they are not translated.
+const USE_CASES = [
+  { key: '1', icon: Building2, channel: 'Teams' },
+  { key: '2', icon: Wrench, channel: 'WhatsApp' },
+] as const;
+
 export default function ClientHomeSection() {
   const t = useTranslations('home');
   const tApps = useTranslations('apps');
   const locale = useLocale();
 
-  const azureHref = getLocalizedPath(locale, '/solutions/azure');
+  const azureHref = `${getLocalizedPath(locale, '/apps')}#azure`;
 
   const tools = SELECTED_TOOL_IDS.map((id) => {
     const tool = desktopToolsConfig.find((candidate) => candidate.id === id);
@@ -117,13 +124,56 @@ export default function ClientHomeSection() {
               {t('api0_architecture_link')}
               <ArrowRight className="ml-1.5 w-4 h-4" />
             </a>
-            <Link
-              href={getLocalizedPath(locale, '/solutions/ai-agents')}
-              className="inline-flex items-center text-primary font-medium hover:underline"
-            >
-              {t('api0_use_cases_link')}
-              <ArrowRight className="ml-1.5 w-4 h-4" />
-            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Use cases — one per buyer, each in the chat that buyer already uses */}
+      <section id="use-cases" className="py-20 bg-background scroll-mt-16">
+        <div className="container max-w-6xl">
+          <h2 className="text-3xl font-bold mb-4">{t('use_cases_heading')}</h2>
+          <p className="text-lg text-muted-foreground mb-12 max-w-2xl">{t('use_cases_subtitle')}</p>
+          <div className="grid md:grid-cols-2 gap-6">
+            {USE_CASES.map(({ key, icon: Icon, channel }) => (
+              <div
+                key={key}
+                className="rounded-2xl border border-border bg-gradient-to-br from-secondary/50 to-secondary/20 p-6 flex flex-col"
+              >
+                <div className="mb-4 flex items-center justify-between">
+                  <div className="p-3 inline-flex bg-primary/10 rounded-full text-primary">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-border text-muted-foreground">
+                    {channel}
+                  </span>
+                </div>
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-2">
+                  {t(`use_case_${key}_who`)}
+                </p>
+                <h3 className="text-lg font-bold mb-3">{t(`use_case_${key}_action`)}</h3>
+                <p className="text-sm text-muted-foreground">{t(`use_case_${key}_body`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What the backend receives — the credential never reaches the model */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container max-w-5xl">
+          <div className="grid md:grid-cols-2 gap-12 items-start">
+            <div>
+              <h2 className="text-3xl font-bold mb-6">{t('auth_heading')}</h2>
+              <p className="lead-marketing text-muted-foreground">{t('auth_body')}</p>
+            </div>
+            <ul className="space-y-4">
+              {['1', '2', '3', '4', '5'].map((n) => (
+                <li key={n} className="flex items-start gap-3">
+                  <Check className="w-5 h-5 mt-0.5 shrink-0 text-primary" />
+                  <span>{t(`auth_point_${n}`)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
