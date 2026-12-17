@@ -299,7 +299,10 @@
     "language_title": "One last thing before {app}",
     "language_body": "Which language do you want? We use it for the app and for the few messages we send you.",
     "language_label": "Language",
-    "language_download": "Download"
+    "language_download": "Download",
+    "language_prompt_title": "Which language do you prefer?",
+    "language_continue": "Continue",
+    "language_prompt_body": "For the apps and for the few messages we send you."
   },
   "apps": {
     "page_title": "Apps",

@@ -10,6 +10,10 @@
 // one more thing, the language they want (English unless they pick French),
 // then the download starts and is recorded against their account (which app,
 // which OS, which language, when).
+//
+// A sign-in that is not for a download (the header's button, the founding
+// page) asks the same question once, if the account has no language yet: no
+// way in skips it.
 
 import React, {
   createContext,
@@ -151,6 +155,9 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
   // English unless they chose French before (kept in their preferences).
   const [language, setLanguage] = useState<DownloadLanguage>('en');
   const [busy, setBusy] = useState(false);
+  // A sign-in from anywhere else whose account has no language yet.
+  const [askOnSignIn, setAskOnSignIn] = useState(false);
+  const languageChecked = useRef<string | null>(null);
   // Guards the resume-after-redirect path so it runs once, not on every
   // auth-state change.
   const resumed = useRef(false);
@@ -176,6 +183,34 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (pathname) noteProductViewed(pathname);
   }, [pathname]);
+
+  // Whatever the way in, a signed-in account has a language: checked once per
+  // account per page load. A download in progress asks for it itself.
+  useEffect(() => {
+    if (!user) {
+      languageChecked.current = null;
+      return;
+    }
+    if (languageChecked.current === user.uid) return;
+    languageChecked.current = user.uid;
+    void getUserPrefs()
+      .then((prefs) => {
+        if (prefs.language === 'en' || prefs.language === 'fr') return;
+        if (!panelOpen.current) setAskOnSignIn(true);
+      })
+      .catch(() => {});
+  }, [user]);
+
+  const saveLanguage = async () => {
+    setBusy(true);
+    try {
+      await updateUserPrefs({ language });
+    } catch (error) {
+      console.warn('[DownloadGate] could not save the language:', error);
+    }
+    setAskOnSignIn(false);
+    setBusy(false);
+  };
 
   const deliver = useCallback(async (request: DownloadRequest, chosen: DownloadLanguage) => {
     setBusy(true);
@@ -290,6 +325,9 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
           onClose={() => { if (!busy) { setPending(null); setStage('signin'); } }}
         />
       )}
+      {askOnSignIn && !pending && user && (
+        <LanguagePrompt language={language} busy={busy} onLanguage={setLanguage} onSave={saveLanguage} />
+      )}
     </DownloadGateContext.Provider>
   );
 }
@@ -385,25 +423,7 @@ function DownloadGatePanel({
         {stage === 'language' ? (
           <>
             <p className="text-sm text-muted-foreground leading-relaxed mb-5">{t('language_body')}</p>
-            <div role="radiogroup" aria-label={t('language_label')} className="grid grid-cols-2 gap-3 mb-6">
-              {LANGUAGES.map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={language === l.id}
-                  onClick={() => onLanguage(l.id)}
-                  disabled={busy}
-                  className={`px-4 py-3 rounded-lg border font-medium transition-colors disabled:opacity-60 ${
-                    language === l.id
-                      ? 'border-primary bg-primary/10 text-foreground'
-                      : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
+            <LanguageChoice language={language} onLanguage={onLanguage} disabled={busy} />
             <button
               type="button"
               onClick={onDownload}
@@ -448,6 +468,85 @@ function DownloadGatePanel({
 
         </>
         )}
+      </div>
+    </div>
+  );
+}
+
+function LanguageChoice({
+  language,
+  onLanguage,
+  disabled,
+}: {
+  language: DownloadLanguage;
+  onLanguage: (language: DownloadLanguage) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations('download_gate');
+  return (
+    <div role="radiogroup" aria-label={t('language_label')} className="grid grid-cols-2 gap-3 mb-6">
+      {LANGUAGES.map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          role="radio"
+          aria-checked={language === l.id}
+          onClick={() => onLanguage(l.id)}
+          disabled={disabled}
+          className={`px-4 py-3 rounded-lg border font-medium transition-colors disabled:opacity-60 ${
+            language === l.id
+              ? 'border-primary bg-primary/10 text-foreground'
+              : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'
+          }`}
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The language question after a sign-in that was not for a download. No close
+ * button and no Escape: it is one click, English already chosen.
+ */
+function LanguagePrompt({
+  language,
+  busy,
+  onLanguage,
+  onSave,
+}: {
+  language: DownloadLanguage;
+  busy: boolean;
+  onLanguage: (language: DownloadLanguage) => void;
+  onSave: () => void;
+}) {
+  const t = useTranslations('download_gate');
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+      role="presentation"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="language-prompt-title"
+        className="w-full max-w-md rounded-2xl border border-border bg-background shadow-2xl p-6 sm:p-8"
+      >
+        <h2 id="language-prompt-title" className="text-xl font-bold leading-tight mb-3">
+          {t('language_prompt_title')}
+        </h2>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-5">{t('language_prompt_body')}</p>
+        <LanguageChoice language={language} onLanguage={onLanguage} disabled={busy} />
+        <button
+          type="button"
+          onClick={onSave}
+          disabled={busy}
+          autoFocus
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-medium bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 transition-colors"
+        >
+          {t('language_continue')}
+        </button>
       </div>
     </div>
   );
