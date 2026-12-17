@@ -38,8 +38,6 @@ export interface SearchIndex {
 const PAGES: { path: string; key: string }[] = [
   { path: '/apps', key: 'apps' },
   { path: '/pricing', key: 'pricing' },
-  { path: '/solutions/ai-agents', key: 'ai_agents' },
-  { path: '/solutions/azure', key: 'azure' },
   { path: '/blog', key: 'blog' },
   { path: '/founding', key: 'founding' },
   { path: '/about', key: 'about' },

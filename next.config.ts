@@ -70,6 +70,12 @@ const nextConfig = {
   // than 404ing for anyone holding the old link.
   async redirects() {
     return [
+      // The AI Agents page was folded into the home page (use cases and backend auth).
+      { source: '/:locale(en|fr)/solutions/ai-agents', destination: '/:locale#use-cases', permanent: true },
+      { source: '/solutions/ai-agents', destination: '/en#use-cases', permanent: true },
+      // The Azure page was folded into the Apps page, as its Microsoft Azure group.
+      { source: '/:locale(en|fr)/solutions/azure', destination: '/:locale/apps#azure', permanent: true },
+      { source: '/solutions/azure', destination: '/en/apps#azure', permanent: true },
       { source: '/fr/blog/vec-new-vs-with-capacity-fr', destination: '/fr/blog/vec-new-vs-with-capacity', permanent: true },
       { source: '/fr/blog/iter-methods-rust-fr', destination: '/fr/blog/iter-methods-rust', permanent: true },
       { source: '/fr/blog/collect-method-rust-fr', destination: '/fr/blog/collect-method-rust', permanent: true },
