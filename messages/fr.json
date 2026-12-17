@@ -1991,7 +1991,8 @@
       "track": "Parcours",
       "app": "Application",
       "post": "Article"
-    }
+    },
+    "close": "Fermer (Échap)"
   },
   "consent": {
     "title": "Cookies publicitaires",
