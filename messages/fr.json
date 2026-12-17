@@ -299,7 +299,10 @@
     "language_title": "Une dernière chose avant {app}",
     "language_body": "Dans quelle langue voulez-vous l’app ? On l’utilise aussi pour les rares messages qu’on vous envoie.",
     "language_label": "Langue",
-    "language_download": "Télécharger"
+    "language_download": "Télécharger",
+    "language_prompt_title": "Quelle langue préférez-vous ?",
+    "language_continue": "Continuer",
+    "language_prompt_body": "Pour les apps et pour les rares messages qu’on vous envoie."
   },
   "apps": {
     "page_title": "Apps",
