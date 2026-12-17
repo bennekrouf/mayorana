@@ -5,14 +5,11 @@
 //
 // The builds are free. What we want back is the ability to talk to the people
 // who use them — a download in the nginx log is an IP address, not a person.
-// So a download by someone not signed in first opens a short explanation and
-// a Google or GitHub sign-in; a download by someone signed in is recorded
-// against their account (which apps, which OS, when) and goes straight through.
-//
-// Signing in is optional, except for the tools marked `signinRequired`. The link
-// to skip it is there, and it is honest — no delay, no trick — but it is
-// deliberately the quiet option: the one thing on the panel that looks like a
-// button is the sign-in.
+// So every download asks for a sign-in first (Google, Microsoft, GitHub or a
+// code by email): there is no "just download" link. Signed in, the panel asks
+// one more thing, the language they want (English unless they pick French),
+// then the download starts and is recorded against their account (which app,
+// which OS, which language, when).
 
 import React, {
   createContext,
@@ -30,7 +27,7 @@ import { FaGithub } from 'react-icons/fa';
 import { MicrosoftIcon } from '@/components/auth/ProviderIcon';
 import { getLocalizedPath } from '@/lib/i18n-utils';
 import { useAuth, type SignInProvider } from '@/providers/AuthProvider';
-import { getUserPrefs, isSignedIn, updateUserPrefs } from '@/lib/gateway';
+import { getUserPrefs, isSignedIn, signInToken, updateUserPrefs } from '@/lib/gateway';
 import { capture as captureAttribution, withAttribution } from '@/lib/attribution';
 import { trackDownload } from '@/lib/meta-pixel';
 import { park, takeParked } from '@/lib/parked';
@@ -45,11 +42,19 @@ export interface DownloadRequest {
   appName: string;
   os: OS;
   href: string;
-  /** No skip link: the tool's `signinRequired` in src/data/tools.ts. */
-  signinRequired?: boolean;
   /** An Azure tool: its users have a work Microsoft account to sign in with. */
   workAccount?: boolean;
 }
+
+/** The language a person wants the app and our messages in. */
+export type DownloadLanguage = 'en' | 'fr';
+const LANGUAGES: { id: DownloadLanguage; label: string }[] = [
+  { id: 'en', label: 'English' },
+  { id: 'fr', label: 'Français' },
+];
+
+/** The panel's two steps: sign in, then pick the language. */
+type Stage = 'signin' | 'language';
 
 interface DownloadGateContextType {
   requestDownload: (request: DownloadRequest) => void;
@@ -77,9 +82,10 @@ const takePending = () => takeParked<DownloadRequest>(PENDING_KEY);
  *  download we can follow up on; the stats script counts the split. The utm_*
  *  pair says which channel first brought this person to the site — see
  *  src/lib/attribution.ts for why it cannot be read off the request itself. */
-function navigateToBuild(href: string, member: boolean, request?: DownloadRequest) {
+function navigateToBuild(href: string, member: boolean, request?: DownloadRequest, language?: DownloadLanguage) {
   const url = new URL(withAttribution(href));
   if (member) url.searchParams.set('src', 'member');
+  if (language) url.searchParams.set('lang', language);
   // The advertising conversion, if the visitor agreed to one. Every download
   // on the site goes through here, which is the only reason one call covers
   // them all. A no-op without consent, and it never carries who they are —
@@ -90,20 +96,44 @@ function navigateToBuild(href: string, member: boolean, request?: DownloadReques
 }
 
 /**
+ * The build's address signed for a few minutes, which nginx needs before it
+ * serves the file (src/lib/download-link.ts). Null when the site would not
+ * sign it: nobody signed in after all, or the route is down.
+ */
+async function signedBuildLink(href: string): Promise<string | null> {
+  try {
+    const token = await signInToken();
+    if (!token) return null;
+    const response = await fetch('/api/download-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Google-Auth': token },
+      body: JSON.stringify({ href }),
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    return typeof body.url === 'string' ? body.url : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Record the download on the person's account. Best-effort: the download
  * must never wait on, or fail because of, the bookkeeping.
  */
-async function recordDownload(request: DownloadRequest): Promise<void> {
+async function recordDownload(request: DownloadRequest, language: DownloadLanguage): Promise<void> {
   try {
     const prefs = await getUserPrefs();
     const downloads = (prefs.downloads as Record<string, unknown> | undefined) ?? {};
     const previous = (downloads[request.app] as { count?: number } | undefined) ?? {};
     await updateUserPrefs({
       founding_user: true,
+      language,
       downloads: {
         ...downloads,
         [request.app]: {
           os: request.os,
+          language,
           last_at: new Date().toISOString(),
           count: (previous.count ?? 0) + 1,
         },
@@ -117,6 +147,9 @@ async function recordDownload(request: DownloadRequest): Promise<void> {
 export function DownloadGateProvider({ children }: { children: ReactNode }) {
   const { enabled, user, signIn, prepare } = useAuth();
   const [pending, setPending] = useState<DownloadRequest | null>(null);
+  const [stage, setStage] = useState<Stage>('signin');
+  // English unless they chose French before (kept in their preferences).
+  const [language, setLanguage] = useState<DownloadLanguage>('en');
   const [busy, setBusy] = useState(false);
   // Guards the resume-after-redirect path so it runs once, not on every
   // auth-state change.
@@ -144,29 +177,49 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     if (pathname) noteProductViewed(pathname);
   }, [pathname]);
 
-  const deliver = useCallback(async (request: DownloadRequest, member: boolean) => {
+  const deliver = useCallback(async (request: DownloadRequest, chosen: DownloadLanguage) => {
     setBusy(true);
-    if (member) {
-      // Bounded: the gateway may be slow or (before its deploy) absent, and
-      // the person is waiting on a click.
-      await Promise.race([recordDownload(request), new Promise((r) => setTimeout(r, 2500))]);
+    // Bounded: the gateway may be slow or (before its deploy) absent, and
+    // the person is waiting on a click.
+    const [signed] = await Promise.all([
+      signedBuildLink(request.href),
+      Promise.race([recordDownload(request, chosen), new Promise((r) => setTimeout(r, 2500))]),
+    ]);
+    if (!signed) {
+      // The sign-in did not hold (expired, or refused by the gateway): ask again.
+      setStage('signin');
+      setBusy(false);
+      return;
     }
-    navigateToBuild(request.href, member, request);
+    navigateToBuild(signed, true, request, chosen);
     setPending(null);
+    setStage('signin');
     setBusy(false);
+  }, []);
+
+  /** Signed in: open the panel on the language step, preset to their last choice. */
+  const askLanguage = useCallback((request: DownloadRequest) => {
+    setPending(request);
+    setStage('language');
+    setBusy(false);
+    void getUserPrefs()
+      .then((prefs) => { if (prefs.language === 'fr' || prefs.language === 'en') setLanguage(prefs.language); })
+      .catch(() => {});
   }, []);
 
   const requestDownload = useCallback((request: DownloadRequest) => {
     if (!enabled) {
+      // No sign-in configured (a local build without Firebase): nothing to gate with.
       navigateToBuild(request.href, false, request);
       return;
     }
     if (user) {
-      void deliver(request, true);
+      askLanguage(request);
       return;
     }
+    setStage('signin');
     setPending(request);
-  }, [enabled, user, deliver]);
+  }, [enabled, user, askLanguage]);
 
   // Back from a redirect sign-in: React state is gone, but the download that
   // started it is parked in sessionStorage. AuthProvider restores the session;
@@ -178,8 +231,8 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     resumed.current = true;
     const parked = takePending();
     // A reaction to the session arriving, run after this render settles.
-    if (parked) void Promise.resolve().then(() => deliver(parked, true));
-  }, [user, deliver]);
+    if (parked) void Promise.resolve().then(() => askLanguage(parked));
+  }, [user, askLanguage]);
 
   // Back from the sign-in page with the browser's Back button, which can bring
   // this page back as it was left: the panel open and waiting. Nobody signed
@@ -206,7 +259,7 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
       // here so the subscription above does not deliver it a second time.
       takePending();
       resumed.current = true;
-      await deliver(pending, true);
+      askLanguage(pending);
     } else if (outcome === 'redirecting') {
       // Leaving the page, which takes a moment during which this still runs:
       // the parked copy has to be there on the way back. The panel stays busy.
@@ -217,9 +270,9 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const handleSkip = () => {
+  const handleDownload = () => {
     if (!pending) return;
-    void deliver(pending, false);
+    void deliver(pending, language);
   };
 
   return (
@@ -229,9 +282,12 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
         <DownloadGatePanel
           request={pending}
           busy={busy}
+          stage={stage}
+          language={language}
+          onLanguage={setLanguage}
           onSignIn={handleSignIn}
-          onSkip={handleSkip}
-          onClose={() => { if (!busy) setPending(null); }}
+          onDownload={handleDownload}
+          onClose={() => { if (!busy) { setPending(null); setStage('signin'); } }}
         />
       )}
     </DownloadGateContext.Provider>
@@ -241,23 +297,28 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
 function DownloadGatePanel({
   request,
   busy,
+  stage,
+  language,
+  onLanguage,
   onSignIn,
-  onSkip,
+  onDownload,
   onClose,
 }: {
   request: DownloadRequest;
   busy: boolean;
+  stage: Stage;
+  language: DownloadLanguage;
+  onLanguage: (language: DownloadLanguage) => void;
   onSignIn: (provider: SignInProvider) => void;
-  onSkip: () => void;
+  onDownload: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations('download_gate');
   const tAuth = useTranslations('auth');
   const locale = useLocale();
-  // A required sign-in has no skip link. For an Azure tool, whose users already
-  // have a work Microsoft account, that one leads and the copy asks for it.
-  const required = request.signinRequired === true;
-  const work = required && request.workAccount === true;
+  // For an Azure tool, whose users already have a work Microsoft account, that
+  // one leads and the copy asks for it.
+  const work = request.workAccount === true;
   const primary = 'bg-primary text-primary-foreground hover:bg-primary/90';
   const secondary = 'border border-border hover:bg-secondary';
   const googleButton = (
@@ -307,7 +368,9 @@ function DownloadGatePanel({
       >
         <div className="flex items-start justify-between gap-4 mb-3">
           <h2 id="download-gate-title" className="text-xl font-bold leading-tight">
-            {required ? t('required_title', { app: request.appName }) : t('title')}
+            {stage === 'language'
+              ? t('language_title', { app: request.appName })
+              : t('required_title', { app: request.appName })}
           </h2>
           <button
             onClick={onClose}
@@ -319,8 +382,42 @@ function DownloadGatePanel({
           </button>
         </div>
 
+        {stage === 'language' ? (
+          <>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-5">{t('language_body')}</p>
+            <div role="radiogroup" aria-label={t('language_label')} className="grid grid-cols-2 gap-3 mb-6">
+              {LANGUAGES.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={language === l.id}
+                  onClick={() => onLanguage(l.id)}
+                  disabled={busy}
+                  className={`px-4 py-3 rounded-lg border font-medium transition-colors disabled:opacity-60 ${
+                    language === l.id
+                      ? 'border-primary bg-primary/10 text-foreground'
+                      : 'border-border text-muted-foreground hover:bg-secondary hover:text-foreground'
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={onDownload}
+              disabled={busy}
+              autoFocus
+              className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-medium disabled:opacity-60 transition-colors ${primary}`}
+            >
+              {busy ? t('downloading') : t('language_download')}
+            </button>
+          </>
+        ) : (
+        <>
         <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-          {t(work ? 'required_body' : required ? 'required_body_personal' : 'body', { app: request.appName })}
+          {t(work ? 'required_body' : 'required_body_personal', { app: request.appName })}
         </p>
         {/* The offer in full, with the tool carried along so the page's
             first question is already answered. */}
@@ -349,16 +446,7 @@ function DownloadGatePanel({
           {tAuth('sign_in_email')}
         </button>
 
-        {!required && (
-          <div className="mt-5 text-center">
-            <button
-              onClick={onSkip}
-              disabled={busy}
-              className="text-xs text-muted-foreground/80 hover:text-foreground underline underline-offset-2 disabled:opacity-60 transition-colors"
-            >
-              {t('skip')}
-            </button>
-          </div>
+        </>
         )}
       </div>
     </div>

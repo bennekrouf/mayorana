@@ -123,7 +123,8 @@ export default async function ToolReleasesPage({ params }: Props) {
       releaseNotes: pageUrl,
       softwareVersion: latest.version,
       datePublished: latest.date,
-      downloadUrl: tool.downloads.map((d) => d.href),
+      // The page, not the builds: every download asks for a sign-in there.
+      downloadUrl: toolUrl,
       inLanguage: locale,
       codeRepository: tool.source,
       publisher: { '@type': 'Organization', name: 'Mayorana', url: SITE_URL },

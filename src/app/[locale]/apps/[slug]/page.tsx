@@ -89,7 +89,8 @@ export default async function ToolDetailPage({ params }: Props) {
       applicationCategory: tool.applicationCategory ?? 'DeveloperApplication',
       operatingSystem: tool.downloads.map((d) => d.label).join(', '),
       url: pageUrl,
-      downloadUrl: tool.downloads.map((d) => d.href),
+      // The page, not the builds: every download asks for a sign-in there.
+      downloadUrl: pageUrl,
       softwareRequirements: requirements.join('; '),
       inLanguage: locale,
       codeRepository: tool.source,
