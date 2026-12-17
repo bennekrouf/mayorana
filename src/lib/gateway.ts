@@ -25,20 +25,25 @@ export class GatewayError extends Error {
  * With no user signed in the request goes out anonymously; the gateway answers
  * 401 on routes that need an identity, which surfaces here as a GatewayError.
  */
+/** The signed-in person's token for `X-Google-Auth`: an email-code sign-in's,
+ *  or else Firebase's (null when Firebase is not loaded: nobody has signed in
+ *  with it on this page). Null when nobody is signed in. */
+export async function signInToken(): Promise<string | null> {
+  const emailToken = emailSessionToken();
+  if (emailToken) return emailToken;
+  const user = currentUser();
+  return user ? user.getIdToken() : null;
+}
+
 export async function gatewayFetch<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
 
-  // Null when Firebase is not loaded: nobody has signed in with it on this page.
   const emailToken = emailSessionToken();
-  const user = emailToken ? null : currentUser();
-  if (emailToken) {
-    headers.set('X-Google-Auth', emailToken);
-  } else if (user) {
-    headers.set('X-Google-Auth', await user.getIdToken());
-  }
+  const token = await signInToken();
+  if (token) headers.set('X-Google-Auth', token);
 
   const response = await fetch(`${GATEWAY_URL}${path}`, { ...init, headers });
 

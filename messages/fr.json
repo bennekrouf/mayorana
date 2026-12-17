@@ -286,8 +286,6 @@
     "emails_error": "Votre choix n'a pas pu être enregistré. Réessayez dans un instant."
   },
   "download_gate": {
-    "title": "C'est gratuit. On aimerait juste votre avis.",
-    "body": "{app} est gratuit pour les particuliers — pas de licence, pas d'essai, pas de carte. En échange, une seule chose : connectez-vous, pour qu'on puisse vous écrire une fois et vous demander comment ça se passe. Vous devenez un utilisateur fondateur, et ça reste gratuit pour vous quoi qu'il arrive ensuite.",
     "signin": "Se connecter avec Google et télécharger",
     "signin_github": "Se connecter avec GitHub et télécharger",
     "signin_microsoft": "Se connecter avec Microsoft et télécharger",
@@ -295,10 +293,13 @@
     "required_body": "{app} est gratuit pour un usage personnel ; les entreprises ont besoin d'une licence. Connectez-vous avec votre compte professionnel, pour qu'on puisse vous écrire une fois et vous demander comment ça se passe — et, si votre équipe l'utilise, parler de la licence qui lui convient.",
     "required_body_personal": "{app} est gratuit pour les particuliers — pas d'essai, pas de carte. Connectez-vous pour le télécharger, afin qu'on puisse vous écrire une fois et vous demander comment ça se passe. Vous devenez un utilisateur fondateur, et ça reste gratuit pour vous quoi qu'il arrive ensuite.",
     "learn_more": "Pourquoi se connecter ? Les utilisateurs fondateurs",
-    "skip": "Non merci, juste télécharger",
     "signed_in_as": "Connecté en tant que {email}",
     "downloading": "Téléchargement en cours…",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "language_title": "Une dernière chose avant {app}",
+    "language_body": "Dans quelle langue voulez-vous l’app ? On l’utilise aussi pour les rares messages qu’on vous envoie.",
+    "language_label": "Langue",
+    "language_download": "Télécharger"
   },
   "apps": {
     "page_title": "Apps",

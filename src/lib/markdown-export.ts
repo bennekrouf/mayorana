@@ -17,13 +17,6 @@ import { getTranslations } from 'next-intl/server';
 import { getAllPosts, getPostBySlug, type BlogPost } from './blog';
 import { SITE_URL } from './seo';
 import { getAuthor } from './authors';
-import {
-  hasPowershellInstall,
-  hasShellInstall,
-  powershellInstallCommand,
-  shellInstallCommand,
-  showsInstallCommands,
-} from './install-scripts';
 import { loadToolDetail } from '@/components/apps/ToolDetailContent';
 import { appI18nKey, desktopToolsConfig, LICENCE_URL, mcpInstallCommands, type OS } from '@/data/tools';
 
@@ -160,26 +153,11 @@ export async function appMarkdown(locale: string, id: string): Promise<string | 
     '',
     `## ${t('download_heading')}`,
     '',
-    // No build links for a tool whose downloads ask for a sign-in: they would
-    // go around it. The page has the buttons.
-    ...(tool.signinRequired
-      ? [`${t('download_signin', { name: tool.name })} ${pageUrl}`]
-      : tool.downloads.map((d) => `- [${d.label}](${d.href})`)),
+    // No build links: every download asks for a sign-in, which they would go
+    // around. The page has the buttons.
+    `${t('download_signin', { name: tool.name })} ${pageUrl}`,
     '',
   ];
-
-  if (showsInstallCommands(tool) && (hasShellInstall(tool) || hasPowershellInstall(tool))) {
-    out.push(`### ${t('install_heading')}`, '');
-    if (hasShellInstall(tool)) {
-      const mac = tool.downloads.some((d) => d.os === 'mac');
-      const linux = tool.downloads.some((d) => d.os === 'linux');
-      const label = t(mac && linux ? 'install_unix' : mac ? 'install_mac' : 'install_linux');
-      out.push(`${label}:`, '', '```sh', shellInstallCommand(tool.id), '```', '');
-    }
-    if (hasPowershellInstall(tool)) {
-      out.push(`${t('install_windows')}:`, '', '```powershell', powershellInstallCommand(tool.id), '```', '');
-    }
-  }
 
   if (tool.mcp) {
     out.push(`## ${t('mcp_heading')}`, '');

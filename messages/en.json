@@ -286,8 +286,6 @@
     "emails_error": "Your choice couldn't be saved. Please try again in a moment."
   },
   "download_gate": {
-    "title": "It's free. We'd just love your feedback.",
-    "body": "{app} is free for individuals — no licence, no trial, no card. In return we ask one thing: sign in, so we can reach you once and ask how it's going. That makes you a founding user, and it stays free for you whatever comes next.",
     "signin": "Sign in with Google and download",
     "signin_github": "Sign in with GitHub and download",
     "signin_microsoft": "Sign in with Microsoft and download",
@@ -295,10 +293,13 @@
     "required_body": "{app} is free for personal use; companies need a licence. Sign in with your work account so we can reach you once and ask how it's going — and, if your team uses it, talk about the licence that fits.",
     "required_body_personal": "{app} is free for individuals — no trial, no card. Sign in to download it, so we can reach you once and ask how it's going. That makes you a founding user, and it stays free for you whatever comes next.",
     "learn_more": "Why sign in? Read about founding users",
-    "skip": "No thanks, just download",
     "signed_in_as": "Signed in as {email}",
     "downloading": "Starting your download…",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "language_title": "One last thing before {app}",
+    "language_body": "Which language do you want? We use it for the app and for the few messages we send you.",
+    "language_label": "Language",
+    "language_download": "Download"
   },
   "apps": {
     "page_title": "Apps",
