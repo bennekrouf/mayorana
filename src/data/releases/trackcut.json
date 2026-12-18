@@ -2,8 +2,21 @@
   "name": "trackcut",
   "product": "TrackCut",
   "page": "https://mayorana.ch/en/apps/trackcut",
-  "generated_at": "2026-12-14T21:19:27Z",
+  "generated_at": "2026-12-18T08:17:38Z",
   "releases": [
+    {
+      "version": "0.1.75",
+      "tag": "v0.1.75",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "A welcome screen now appears when no recording is selected, with three steps to guide you from importing a recording to exporting tracks, and quick actions to paste a link, open a file, or open a folder."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.74",
       "tag": "v0.1.74",

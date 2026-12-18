@@ -2,8 +2,56 @@
   "name": "gitagent",
   "product": "GitAgent",
   "page": "https://mayorana.ch/en/apps/gitagent",
-  "generated_at": "2026-12-14T21:55:01Z",
+  "generated_at": "2026-12-18T11:04:19Z",
   "releases": [
+    {
+      "version": "0.1.210",
+      "tag": "v0.1.210",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Commit → PR on a branch that was already merged, with nothing new on it, now offers to take you back to the base branch and pull it — the step it told you to do by hand before. A trusted run, or Trust all, does it for you and says so. The merged branch is kept, for Clean up in Branches."
+          ]
+        },
+        {
+          "heading": "Fixed",
+          "items": [
+            "A branch whose pull request was squash-merged no longer reads \"needs a PR\" in the sidebar with a Push & open PR button that went nowhere: GitAgent now sees that the base already holds everything on it, even once the base has moved on since. Work added to the branch after the merge is still offered a pull request.",
+            "A run that stops because there is nothing to do now opens the step that says why — \"already merged in #260, switch to main and pull\" — instead of leaving a green Preflight and nothing after it, as if the run had stalled. The flow's tab names that step too."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.209",
+      "tag": "v0.1.209",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Dragging the bar between two panes, or the edge of a step's panel in the run view, no longer selects text across the window as you go: the drag only resizes, in the main window and in Setup alike. Selecting text with the mouse works as before.",
+            "Dragging the bar between two panes to resize them no longer selects the text of the panes as you go: the drag only resizes, in the main window and in Setup alike. Selecting text with the mouse works as before."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.208",
+      "tag": "v0.1.208",
+      "date": "2026-12-17",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "Dragging the bar between two panes to resize them no longer selects the text of the panes as you go: the drag only resizes, in the main window and in Setup alike. Selecting text with the mouse works as before.",
+            "Dragging the bar between two panes, or the edge of a step's panel in the run view, no longer selects text across the window — the sidebar included — as you go: the drag only resizes, in the main window and in Setup alike. Selecting text with the mouse works as before."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.207",
       "tag": "v0.1.207",
