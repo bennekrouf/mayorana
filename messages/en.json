@@ -233,6 +233,7 @@
       "shipscreen": "{count, plural, one {# mobile app} other {# mobile apps}} shipped with ShipScreen",
       "trackcut": "{count, plural, one {# track} other {# tracks}} to cut with TrackCut",
       "polishcast": "{count, plural, one {# video} other {# videos}} cast with PolishCast",
+      "markmotion": "MarkMotion, every version rendered",
       "spreadradar": "{count, plural, one {# crypto} other {# cryptos}} to track the spread of with SpreadRadar",
       "surfacewatch": "{count, plural, one {# app} other {# apps}} to pentest with SurfaceWatch",
       "jobscout": "{count, plural, one {# search} other {# searches}} a month with JobScout, in every country",
@@ -327,6 +328,8 @@
     "spreadradar_description": "Follow any crypto asset on Binance, Bybit, OKX, MEXC, Gate and Jupiter at once. See the best cross-venue edges net of fees, which venue's price trails the others, and the tokens Gate or MEXC just listed that Binance does not have yet. Swap SOL/USDT on-chain through Jupiter from a local hot wallet, in a dry run at every start and within hard limits.",
     "polishcast_tagline": "Record your screen, get a polished video: smooth cursor, zoom on clicks",
     "polishcast_description": "Record from the menu bar or with a shortcut. The cursor is redrawn so it glides, clicks become zooms that ease in, and a background, padding and rounded corners frame the result. Adjust it in the editor, cut the pauses, and export to MP4 at up to 4K.",
+    "markmotion_tagline": "Animate your logo from its SVG: the dot of the i falls and rolls into the O",
+    "markmotion_description": "Import your logo's SVG. MarkMotion measures it, finds the dot and the ring-shaped letter, and makes the dot fall, roll through a slit or spin inside the ring, and leave. Real gravity, the same frames every time. Preview the keyframes, then render MP4 and GIF, light and dark, 16:9 or square.",
     "jobscout_tagline": "Job posts from LinkedIn and local boards, ranked against your profile",
     "jobscout_description": "Collect job posts from LinkedIn and the main local boards of nine countries — Switzerland, Singapore, Germany, France, the United Kingdom, the United Arab Emirates, Ireland, Belgium and Austria — into one list on your computer. Read each description in the app, score every job against your profile with Mistral or a local ollama model, and let saved searches run on their own and notify you about the good matches.",
     "surfacewatch_tagline": "Watch a web app's client-side attack surface change between builds",
@@ -1690,6 +1693,102 @@
           ]
         },
         "screenshot_alt": "PolishCast editing a recording: the clip on a gradient background, zooms on the timeline and the style panel"
+      },
+      "markmotion": {
+        "seo_title": "MarkMotion — Animate Your Logo from Its SVG, with Physics",
+        "seo_description": "Desktop app that animates an existing logo from its SVG: the dot falls, rolls through a slit or spins in a ring, with real gravity. MP4 and GIF, light and dark.",
+        "overview": [
+          "Ask an AI tool to animate a logo and you get something close: the dot lands in the wrong place, the letters drift, the ring is never the right size. Ask again and you get something else.",
+          "MarkMotion starts from your logo's own SVG. It measures the shapes, finds the dot of an i and the ring-shaped letter beside it, and computes the motion: the dot falls under gravity, enters a slit cut to its size, rolls or spins, and leaves. Nothing is guessed, so the same file gives the same frames every time.",
+          "You preview the keyframes on one sheet before anything is rendered. What you render is exactly what the sheet shows."
+        ],
+        "features": [
+          {
+            "title": "Measured, not guessed",
+            "body": "The dot, the ring, its inner and outer radius and the slit come from the SVG's paths. A warning says when the dot isn't round, the hole is small or the slit had to be widened to the dot."
+          },
+          {
+            "title": "Real physics",
+            "body": "Gravity is scaled to the logo, the fall is tangent to the slit, and rolling follows the slope. Laps inside the ring start slow and speed up, and the dot always leaves through the frame's edge."
+          },
+          {
+            "title": "Two motions, three colours",
+            "body": "Roll through the slit, or spin inside the ring. The dot keeps its colour, blends into the ring's, or fills with it from the wall, like a centrifuge."
+          },
+          {
+            "title": "Keyframes first",
+            "body": "A contact sheet of the loop, checked for overlaps with the ring, before the long render. Change the settings and the sheet says it is out of date."
+          },
+          {
+            "title": "Ready to post",
+            "body": "MP4 at 1920 px and 60 fps with motion blur, and GIF for LinkedIn, in light and dark, 16:9, square or any shape. Each version is locked once rendered; duplicate it to try a variant."
+          },
+          {
+            "title": "From Claude, and with your other apps",
+            "body": "An MCP server lets Claude import, measure, preview and render. Every version shows in the media library PolishCast, TrackCut and PublishKit share, ready to queue once rendered."
+          }
+        ],
+        "requirements": [
+          "macOS 13 or later on Apple Silicon, or Windows 10 or later",
+          "A logo as an SVG with paths, with the dot of an i and a ring-shaped letter (an o, a 0, a d…)",
+          "An internet connection on the first render, to download the video tool (ffmpeg) the app uses"
+        ],
+        "faq": [
+          {
+            "q": "Which logos work?",
+            "a": "Logos with a dot above a letter and a closed, roughly round letter next to it: api0, liO, tio and the like. The SVG must use paths; rectangles, circles and text are refused with a message saying so. Converting the text to outlines in your design tool fixes it."
+          },
+          {
+            "q": "Is the Windows version ready?",
+            "a": "Its installer is written but it hasn't been built and run on a Windows machine yet. macOS is the tested platform."
+          },
+          {
+            "q": "Do I need to install ffmpeg?",
+            "a": "No. The app downloads its own copy on the first render and checks it against its pinned checksum. A copy already on your machine is used when the download can't be made."
+          },
+          {
+            "q": "Where are my projects?",
+            "a": "Each logo is a folder in MarkMotion's data folder, with the SVG, its versions, the keyframe sheets and the renders. Show folder opens it."
+          }
+        ],
+        "article_slug": "",
+        "pro_download_intro": "Free: render 5 different versions; rendering one again is free, and importing, measuring and previewing are never limited. Pro: render every version, for personal or professional use. Every build is produced by release CI and served from mayorana.ch.",
+        "pro_licence_body": "Free: render 5 different versions; importing, measuring and previewing are never limited. Pro: render every version, for personal or professional use. That is the only thing to buy: there is no separate commercial licence.",
+        "pro_how": "Open MarkMotion, click Get Pro in the header and paste the licence number.",
+        "comparison": {
+          "competitors": [
+            "Jitter",
+            "LottieFiles",
+            "After Effects"
+          ],
+          "rows": [
+            {
+              "feature": "Motion computed from your logo's own shapes, no keyframes placed by hand",
+              "them": [
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "feature": "Runs on your computer, offline",
+              "them": [
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "feature": "Free for personal use, no subscription",
+              "them": [
+                "Paid plans",
+                "Paid plans",
+                "Adobe subscription"
+              ]
+            }
+          ]
+        },
+        "screenshot_alt": "MarkMotion with the api0 logo: its measures, three versions, and the keyframe sheet of the dot spinning in the 0"
       },
       "jobscout": {
         "seo_title": "JobScout — LinkedIn and Local Job Boards, Scored for You",

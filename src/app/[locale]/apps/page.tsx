@@ -17,6 +17,7 @@ const ORDER = [
   'publishkit',
   'trackcut',
   'polishcast',
+  'markmotion',
   'jobscout',
   'cvenom',
   'gitagent',
