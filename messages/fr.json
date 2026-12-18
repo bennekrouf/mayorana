@@ -233,6 +233,7 @@
       "shipscreen": "{count, plural, one {# app mobile publiée} other {# apps mobiles publiées}} avec ShipScreen",
       "trackcut": "{count, plural, one {# piste à découper} other {# pistes à découper}} avec TrackCut",
       "polishcast": "{count, plural, one {# vidéo} other {# vidéos}} avec PolishCast",
+      "markmotion": "MarkMotion, toutes les versions rendues",
       "spreadradar": "{count, plural, one {# crypto suivie} other {# cryptos suivies}} pour leur spread avec SpreadRadar",
       "surfacewatch": "{count, plural, one {# app à pentester} other {# apps à pentester}} avec SurfaceWatch",
       "jobscout": "{count, plural, one {# recherche} other {# recherches}} par mois avec JobScout, dans tous les pays",
@@ -327,6 +328,8 @@
     "spreadradar_description": "Suivez n'importe quel actif crypto sur Binance, Bybit, OKX, MEXC, Gate et Jupiter en même temps. Voyez les meilleurs écarts entre plateformes, frais déduits, quelle plateforme est en retard sur les autres, et les tokens que Gate ou MEXC viennent de lister et que Binance n'a pas encore. Échangez SOL/USDT on-chain via Jupiter depuis un hot wallet local, en simulation à chaque démarrage et dans des limites strictes.",
     "polishcast_tagline": "Enregistrez votre écran, obtenez une vidéo soignée : curseur fluide, zoom sur les clics",
     "polishcast_description": "Enregistrez depuis la barre des menus ou avec un raccourci. Le curseur est redessiné pour glisser en douceur, les clics deviennent des zooms progressifs, et un fond, des marges et des coins arrondis encadrent le résultat. Ajustez dans l'éditeur, coupez les pauses, exportez en MP4 jusqu'en 4K.",
+    "markmotion_tagline": "Animez votre logo depuis son SVG : le point du i tombe et roule dans le O",
+    "markmotion_description": "Importez le SVG de votre logo. MarkMotion le mesure, trouve le point et la lettre en anneau, puis fait tomber le point, rouler dans une fente ou tourner dans l'anneau, avant de ressortir. Une vraie gravité, les mêmes images à chaque fois. Prévisualisez les images clés, puis rendez en MP4 et GIF, clair et sombre, 16:9 ou carré.",
     "jobscout_tagline": "Les offres d'emploi de LinkedIn et des sites locaux, classées selon votre profil",
     "jobscout_description": "Rassemblez les offres d'emploi de LinkedIn et des principaux sites locaux de neuf pays — Suisse, Singapour, Allemagne, France, Royaume-Uni, Émirats arabes unis, Irlande, Belgique et Autriche — dans une seule liste sur votre ordinateur. Lisez chaque description dans l'app, évaluez chaque offre selon votre profil avec Mistral ou un modèle ollama local, et laissez vos recherches enregistrées tourner seules et vous signaler les bonnes offres.",
     "surfacewatch_tagline": "Suivez l'évolution de la surface d'attaque côté client d'une app web d'un build à l'autre",
@@ -1690,6 +1693,102 @@
           ]
         },
         "screenshot_alt": "PolishCast monte un enregistrement : la vidéo sur un fond dégradé, les zooms sur la timeline et le panneau de style"
+      },
+      "markmotion": {
+        "seo_title": "MarkMotion — Animez votre logo depuis son SVG, avec de la physique",
+        "seo_description": "Application de bureau qui anime un logo existant depuis son SVG : le point tombe, roule dans une fente ou tourne dans un anneau, avec une vraie gravité. MP4 et GIF.",
+        "overview": [
+          "Demandez à un outil d'IA d'animer un logo et vous obtenez quelque chose d'approchant : le point tombe au mauvais endroit, les lettres bougent, l'anneau n'a jamais la bonne taille. Redemandez, et vous obtenez autre chose.",
+          "MarkMotion part du SVG de votre logo. Il mesure les formes, trouve le point d'un i et la lettre en anneau à côté, et calcule le mouvement : le point tombe sous la gravité, entre dans une fente taillée à sa mesure, roule ou tourne, puis ressort. Rien n'est deviné : le même fichier donne les mêmes images à chaque fois.",
+          "Vous voyez les images clés sur une seule planche avant tout rendu. Ce que vous rendez est exactement ce que montre la planche."
+        ],
+        "features": [
+          {
+            "title": "Mesuré, pas deviné",
+            "body": "Le point, l'anneau, ses rayons intérieur et extérieur et la fente viennent des tracés du SVG. Un avertissement signale un point qui n'est pas rond, un trou trop petit ou une fente qu'il a fallu élargir au point."
+          },
+          {
+            "title": "Une vraie physique",
+            "body": "La gravité est mise à l'échelle du logo, la chute arrive tangente à la fente et le roulement suit la pente. Les tours dans l'anneau commencent lentement et accélèrent, et le point sort toujours par le bord du cadre."
+          },
+          {
+            "title": "Deux mouvements, trois couleurs",
+            "body": "Rouler à travers la fente, ou tourner dans l'anneau. Le point garde sa couleur, se fond dans celle de l'anneau, ou s'en remplit depuis la paroi, comme une centrifugeuse."
+          },
+          {
+            "title": "Les images clés d'abord",
+            "body": "Une planche de la boucle, vérifiée contre tout chevauchement avec l'anneau, avant le long rendu. Si vous changez un réglage, la planche indique qu'elle n'est plus à jour."
+          },
+          {
+            "title": "Prêt à publier",
+            "body": "MP4 en 1920 px et 60 images par seconde avec flou de mouvement, et GIF pour LinkedIn, en clair et en sombre, 16:9, carré ou tout autre format. Chaque version est verrouillée une fois rendue ; dupliquez-la pour essayer une variante."
+          },
+          {
+            "title": "Depuis Claude, et avec vos autres apps",
+            "body": "Un serveur MCP permet à Claude d'importer, mesurer, prévisualiser et rendre. Chaque version apparaît dans la médiathèque que partagent PolishCast, TrackCut et PublishKit, prête à être programmée une fois rendue."
+          }
+        ],
+        "requirements": [
+          "macOS 13 ou plus récent sur Apple Silicon, ou Windows 10 ou plus récent",
+          "Un logo en SVG fait de tracés, avec le point d'un i et une lettre en anneau (un o, un 0, un d…)",
+          "Une connexion internet au premier rendu, pour télécharger l'outil vidéo (ffmpeg) utilisé par l'app"
+        ],
+        "faq": [
+          {
+            "q": "Quels logos fonctionnent ?",
+            "a": "Les logos avec un point au-dessus d'une lettre et, à côté, une lettre fermée à peu près ronde : api0, liO, tio et semblables. Le SVG doit utiliser des tracés ; rectangles, cercles et texte sont refusés avec un message qui le dit. Vectoriser le texte dans votre outil de dessin règle le problème."
+          },
+          {
+            "q": "La version Windows est-elle prête ?",
+            "a": "Son installateur est écrit, mais elle n'a pas encore été compilée ni lancée sur une machine Windows. macOS est la plateforme testée."
+          },
+          {
+            "q": "Faut-il installer ffmpeg ?",
+            "a": "Non. L'app télécharge sa propre copie au premier rendu et la vérifie avec sa somme de contrôle fixée. Une copie déjà présente sur votre machine sert si le téléchargement est impossible."
+          },
+          {
+            "q": "Où sont mes projets ?",
+            "a": "Chaque logo est un dossier dans le dossier de données de MarkMotion, avec le SVG, ses versions, les planches d'images clés et les rendus. Show folder l'ouvre."
+          }
+        ],
+        "article_slug": "",
+        "pro_download_intro": "Gratuit : rendu de 5 versions différentes ; refaire le rendu de l'une d'elles est gratuit, et l'import, les mesures et les aperçus ne sont jamais limités. Pro : rendu de toutes les versions, pour un usage personnel ou professionnel. Chaque build est produit par la CI de release et servi depuis mayorana.ch.",
+        "pro_licence_body": "Gratuit : rendu de 5 versions différentes ; l'import, les mesures et les aperçus ne sont jamais limités. Pro : rendu de toutes les versions, pour un usage personnel ou professionnel. C'est la seule chose à acheter : il n'y a pas de licence commerciale séparée.",
+        "pro_how": "Ouvrez MarkMotion, cliquez sur Get Pro dans l'en-tête et collez le numéro de licence.",
+        "comparison": {
+          "competitors": [
+            "Jitter",
+            "LottieFiles",
+            "After Effects"
+          ],
+          "rows": [
+            {
+              "feature": "Mouvement calculé à partir des formes de votre logo, sans images clés placées à la main",
+              "them": [
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "feature": "Fonctionne sur votre ordinateur, hors ligne",
+              "them": [
+                false,
+                false,
+                true
+              ]
+            },
+            {
+              "feature": "Gratuit pour un usage personnel, sans abonnement",
+              "them": [
+                "Formules payantes",
+                "Formules payantes",
+                "Abonnement Adobe"
+              ]
+            }
+          ]
+        },
+        "screenshot_alt": "MarkMotion avec le logo api0 : ses mesures, trois versions et la planche d'images clés du point qui tourne dans le 0"
       },
       "jobscout": {
         "seo_title": "JobScout — Offres LinkedIn et locales, notées pour vous",
