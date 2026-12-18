@@ -117,6 +117,7 @@ const polishcastDl = 'https://mayorana.ch/downloads/polishcast/latest';
 const jobscoutDl = 'https://mayorana.ch/downloads/jobscout/latest';
 const surfacewatchDl = 'https://mayorana.ch/downloads/surfacewatch/latest';
 const minicrmDl = 'https://mayorana.ch/downloads/minicrm/latest';
+const markmotionDl = 'https://mayorana.ch/downloads/markmotion/latest';
 
 export const cosmosSource: DataSource = {
   id: 'cosmos',
@@ -480,6 +481,28 @@ export const desktopToolsConfig: DesktopToolConfig[] = [
       args: 'mcp',
     },
   },
+  {
+    id: 'markmotion',
+    // Pro renders every version; the free version renders five.
+    pro: {},
+    source: 'https://github.com/bennekrouf/markmotion',
+    name: 'MarkMotion',
+    screenshot: { src: '/image/apps/markmotion.png', width: 1920, height: 1319 },
+    tech: 'Rust · Dioxus · tiny-skia · ffmpeg',
+    status: 'wip',
+    tags: ['tools'],
+    applicationCategory: 'DesignApplication',
+    downloads: [
+      // Built by scripts/package-macos.sh and installer/installer.iss in the app's repository.
+      { os: 'mac', label: 'macOS 13+ (Apple Silicon)', href: `${markmotionDl}/markmotion-macos-arm64.dmg` },
+      { os: 'windows', label: 'Windows 10+', href: `${markmotionDl}/markmotion-setup.exe` },
+    ],
+    mcp: {
+      mac: '/Applications/MarkMotion.app/Contents/MacOS/markmotion',
+      windows: '%LOCALAPPDATA%\\Programs\\MarkMotion\\markmotion.exe',
+      args: 'mcp',
+    },
+  },
 ];
 
 // Map tool id → translation key prefix in messages/{en,fr}.json "apps".
@@ -510,6 +533,7 @@ export const appI18nKey: Record<string, string> = {
   jobscout: 'jobscout',
   surfacewatch: 'surfacewatch',
   minicrm: 'minicrm',
+  markmotion: 'markmotion',
 };
 
 // Each app's own icon, copied from its repository (assets/icon.svg, or
@@ -529,6 +553,7 @@ export const toolLogo: Record<string, string> = {
   jobscout: '/image/logos/jobscout.svg',
   surfacewatch: '/image/logos/surfacewatch.svg',
   minicrm: '/image/logos/minicrm.svg',
+  markmotion: '/image/logos/markmotion.svg',
 };
 
 // The Azure Integration Suite, in the order the Solutions page presents them:
