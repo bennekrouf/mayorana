@@ -608,6 +608,7 @@ export const releaseNotesTools: string[] = [
   'jobscout',
   'surfacewatch',
   'minicrm',
+  'markmotion',
 ];
 
 export type McpClient = 'claude' | 'codex';
