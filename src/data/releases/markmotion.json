@@ -1,0 +1,52 @@
+{
+  "name": "markmotion",
+  "product": "MarkMotion",
+  "page": "https://mayorana.ch/en/apps/markmotion",
+  "generated_at": "2026-12-19T08:34:35Z",
+  "releases": [
+    {
+      "version": "0.0.4",
+      "tag": "v0.0.4",
+      "date": "2026-12-19",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "The download page can now open MarkMotion's files: 0.0.3 was uploaded, but into a folder the web server was not allowed to read."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.0.3",
+      "tag": "v0.0.3",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "The first download of MarkMotion is now actually published: 0.0.2 was built and signed but never reached the download page, because its release could not create MarkMotion's folder on the download server."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "tag": "v0.0.2",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "MarkMotion: import a logo's SVG, measure the dot and the ring letter, preview the keyframes on one sheet, and render each version to MP4 and GIF, light and dark, 16:9 or square.",
+            "An MCP server, so Claude can import, measure, preview and render.",
+            "Every version in the media library PolishCast, TrackCut and PublishKit share.",
+            "ffmpeg downloaded on the first render and checked against its pinned checksum.",
+            "Free: 5 different versions rendered. MarkMotion Pro, with an api0 plan, renders every version.",
+            "Installers for macOS (.dmg) and Windows (.exe and .msi)."
+          ]
+        }
+      ]
+    }
+  ]
+}

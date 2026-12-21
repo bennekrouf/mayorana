@@ -33,6 +33,7 @@ import polishcast from '@/data/releases/polishcast.json';
 import jobscout from '@/data/releases/jobscout.json';
 import surfacewatch from '@/data/releases/surfacewatch.json';
 import minicrm from '@/data/releases/minicrm.json';
+import markmotion from '@/data/releases/markmotion.json';
 
 /** One "### Added" block and its bullets. */
 export interface ReleaseSection {
@@ -70,6 +71,7 @@ const snapshots: Record<string, ReleaseFeed> = {
   jobscout: jobscout as ReleaseFeed,
   surfacewatch: surfacewatch as ReleaseFeed,
   minicrm: minicrm as ReleaseFeed,
+  markmotion: markmotion as ReleaseFeed,
 };
 
 // The two halves of "this tool has release notes" — the id list the client
