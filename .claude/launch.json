@@ -69,6 +69,17 @@
         "dev"
       ],
       "port": 4003
+    },
+    {
+      "name": "formeetsaveurs-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/mb/code/formeetsaveurs",
+        "run",
+        "dev"
+      ],
+      "port": 3020
     }
   ]
 }
