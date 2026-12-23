@@ -2,8 +2,42 @@
   "name": "gitagent",
   "product": "GitAgent",
   "page": "https://mayorana.ch/en/apps/gitagent",
-  "generated_at": "2026-12-18T11:04:19Z",
+  "generated_at": "2026-12-18T21:15:49Z",
   "releases": [
+    {
+      "version": "0.1.212",
+      "tag": "v0.1.212",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "\"Not git repositories\" no longer lists the folders of a repository: opened on a repository, or on a folder inside one, its own folders (`src`, `scripts`…) were offered **Set up git**, which would have made a repository inside the repository. Only folders beside repositories are listed now."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.1.211",
+      "tag": "v0.1.211",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "Folders in the open folder that are not git repositories yet are now listed under the repositories, as \"Not git repositories\", instead of being left out without a word. **Set up git** makes one a repository where it is; nothing is committed, and its files then show as changes to commit, each one listed for you to check first.",
+            "A pull request whose checks GitHub queued and no runner has started says so — \"4 checks waiting for a runner for 1h05\" on its card, and on the repository's row in the sidebar — instead of \"checks running\", which was untrue while nothing ran and left a merge waiting with no word why. It links to the checks, where the run can be cancelled and started again."
+          ]
+        },
+        {
+          "heading": "Fixed",
+          "items": [
+            "A pull request's checks still going are named on its card — \"test (ubuntu-latest) +1 running · 1 queued\" — instead of \"checks running\", which hid that it was a test and which one. Hover it for each check. The name of the workflow that called the check is left off, so a test reads as a test rather than as \"ci\".",
+            "Review → Merge on a pull request whose checks are still running now reads \"auto-merge on · merges when checks pass\" on its tab once GitHub has the merge, instead of \"nothing to do · Merge\"."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.210",
       "tag": "v0.1.210",

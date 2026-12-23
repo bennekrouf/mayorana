@@ -2,8 +2,34 @@
   "name": "ais-monitor",
   "product": "AIS Monitor",
   "page": "https://mayorana.ch/en/apps/ais-monitor",
-  "generated_at": "2026-12-16T14:55:05Z",
+  "generated_at": "2026-12-23T10:17:52Z",
   "releases": [
+    {
+      "version": "0.3.62",
+      "tag": "v0.3.62",
+      "date": "2026-12-23",
+      "sections": [
+        {
+          "heading": "Changed",
+          "items": [
+            "**Replication**, **Last 30 days**: checks with a real fault (failure, latency over threshold, table not synchronised, distribution error) are now counted apart from warnings the monitor raises by itself, so a warning no longer lowers the share of good checks."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.3.61",
+      "tag": "v0.3.61",
+      "date": "2026-12-23",
+      "sections": [
+        {
+          "heading": "Added",
+          "items": [
+            "The **Replication** tab has a **Last 30 days** view: healthy checks and why others were not, latency per publication, monitor coverage, distribution errors and tables that differed from the source, in total and day by day. The first load of a month takes several minutes; later ones only read what is new."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.3.60",
       "tag": "v0.3.60",

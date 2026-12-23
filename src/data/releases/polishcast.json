@@ -2,8 +2,21 @@
   "name": "polishcast",
   "product": "PolishCast",
   "page": "https://mayorana.ch/en/apps/polishcast",
-  "generated_at": "2026-12-14T21:28:22Z",
+  "generated_at": "2026-12-18T19:55:42Z",
   "releases": [
+    {
+      "version": "0.1.78",
+      "tag": "v0.1.78",
+      "date": "2026-12-18",
+      "sections": [
+        {
+          "heading": "Fixed",
+          "items": [
+            "PolishCast Pro used only from Claude: the MCP server now checks the licence with api0 when it starts (at most once a day), so a Pro plan unlocks every export without the window having been opened first."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.1.77",
       "tag": "v0.1.77",
