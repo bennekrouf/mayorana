@@ -230,18 +230,18 @@
     },
     "uses": {
       "gitagent": "{count, plural, one {# repo} other {# repos}} with GitAgent each month",
-      "shipscreen": "{count, plural, one {# mobile app} other {# mobile apps}} shipped with ShipScreen",
-      "trackcut": "{count, plural, one {# track} other {# tracks}} to cut with TrackCut",
+      "shipscreen": "ShipScreen, for any number of mobile apps",
+      "trackcut": "TrackCut, every track exported",
       "polishcast": "{count, plural, one {# video} other {# videos}} cast with PolishCast",
       "markmotion": "MarkMotion, every version rendered",
-      "spreadradar": "{count, plural, one {# crypto} other {# cryptos}} to track the spread of with SpreadRadar",
-      "surfacewatch": "{count, plural, one {# app} other {# apps}} to pentest with SurfaceWatch",
+      "spreadradar": "SpreadRadar, for any number of assets",
+      "surfacewatch": "SurfaceWatch, for any number of engagements",
       "jobscout": "{count, plural, one {# search} other {# searches}} a month with JobScout, in every country",
       "cvenom": "{count, plural, one {# tailored CV} other {# tailored CVs}} with CVenom, on the web",
       "publishkit": "PublishKit, with no limit and no credits needed",
       "minicrm": "MiniCRM, with no limit and no credits needed"
     },
-    "uses_note": "~ is roughly what a month's credits buy if they all go to that one app: the credits are shared by every app, and by CVenom on the web when you sign in there with the same email.",
+    "uses_note": "~ is roughly what a month's credits buy if they all go to that one app: the credits are shared by the apps marked ~, and by CVenom on the web when you sign in there with the same email.",
     "subscribe": "Subscribe",
     "current_plan": "Your plan",
     "switch_plan": "Switch to this plan",
@@ -331,7 +331,7 @@
     "markmotion_tagline": "Animate your logo from its SVG: the dot of the i falls and rolls into the O",
     "markmotion_description": "Import your logo's SVG. MarkMotion measures it, finds the dot and the ring-shaped letter, and makes the dot fall, roll through a slit or spin inside the ring, and leave. Real gravity, the same frames every time. Preview the keyframes, then render MP4 and GIF, light and dark, 16:9 or square.",
     "jobscout_tagline": "Job posts from LinkedIn and local boards, ranked against your profile",
-    "jobscout_description": "Collect job posts from LinkedIn and the main local boards of nine countries — Switzerland, Singapore, Germany, France, the United Kingdom, the United Arab Emirates, Ireland, Belgium and Austria — into one list on your computer. Read each description in the app, score every job against your profile with Mistral or a local ollama model, and let saved searches run on their own and notify you about the good matches.",
+    "jobscout_description": "Collect job posts from LinkedIn and the main local boards of eleven countries — Switzerland, Singapore, Germany, France, the United Kingdom, the United Arab Emirates, Ireland, Belgium, Austria, the United States and Canada — into one list on your computer. Read each description in the app, score every job against your profile with api0 or a local ollama model, and let saved searches run on their own and notify you about the good matches.",
     "surfacewatch_tagline": "Watch a web app's client-side attack surface change between builds",
     "surfacewatch_description": "Capture each target of a pentest engagement with REA and see its attack surface: endpoints, parameters, statuses, security headers and third parties. Compare two builds without the noise of renamed chunks and timing, turn what matters into findings backed by evidence, and retest to see whether each one is fixed. Runs fully local, with a command line for scheduled watches.",
     "minicrm_tagline": "A weekly cockpit for a one-person business: goals, actions, signals and contacts",
@@ -1656,8 +1656,8 @@
           }
         ],
         "article_slug": "",
-        "pro_download_intro": "Free: export 10 different videos; exporting one again is free, and recording and editing are never limited. Pro: export every video, for personal or professional use. Every build is produced by release CI and served from mayorana.ch.",
-        "pro_licence_body": "Free: export 10 different videos; recording and editing are never limited. Pro: export every video, for personal or professional use. That is the only thing to buy: there is no separate commercial licence.",
+        "pro_download_intro": "Free for personal, educational and non-profit use, exporting 10 different videos; exporting one again is free, and recording and editing are never limited. Commercial use — including a solo consultant on client work — requires PolishCast Pro, which also exports every video. Every build is produced by release CI and served from mayorana.ch.",
+        "pro_licence_body": "Source-available under the PolyForm Noncommercial License 1.0.0: free for personal use, learning, research and hobby projects, and for charities, schools, universities and government institutions, with exports limited to 10 different videos; recording and editing are never limited. Commercial use — including a solo consultant on client work and an employee using it at their job — requires PolishCast Pro, which also exports every video. Pro is the commercial licence: there is nothing else to buy.",
         "pro_how": "Open PolishCast, click Get Pro… in the sidebar and paste the licence number.",
         "comparison": {
           "competitors": [
@@ -1752,8 +1752,8 @@
           }
         ],
         "article_slug": "",
-        "pro_download_intro": "Free: render 5 different versions; rendering one again is free, and importing, measuring and previewing are never limited. Pro: render every version, for personal or professional use. Every build is produced by release CI and served from mayorana.ch.",
-        "pro_licence_body": "Free: render 5 different versions; importing, measuring and previewing are never limited. Pro: render every version, for personal or professional use. That is the only thing to buy: there is no separate commercial licence.",
+        "pro_download_intro": "Free for personal, educational and non-profit use, rendering 5 different versions; rendering one again is free, and importing, measuring and previewing are never limited. Commercial use — including a solo consultant on client work — requires MarkMotion Pro, which also renders every version. Every build is produced by release CI and served from mayorana.ch.",
+        "pro_licence_body": "Source-available under the PolyForm Noncommercial License 1.0.0: free for personal use, learning, research and hobby projects, and for charities, schools, universities and government institutions, with rendering limited to 5 different versions; importing, measuring and previewing are never limited. Commercial use — including a solo consultant on client work and an employee using it at their job — requires MarkMotion Pro, which also renders every version. Pro is the commercial licence: there is nothing else to buy.",
         "pro_how": "Open MarkMotion, click Get Pro in the header and paste the licence number.",
         "comparison": {
           "competitors": [
@@ -1792,11 +1792,11 @@
       },
       "jobscout": {
         "seo_title": "JobScout — LinkedIn and Local Job Boards, Scored for You",
-        "seo_description": "Collects job posts from LinkedIn and local boards in nine countries, from jobs.ch to StepStone, and scores each against your profile, on your machine.",
+        "seo_description": "Collects job posts from LinkedIn and local boards in eleven countries, from jobs.ch to StepStone, and scores each against your profile, by api0 or a local model.",
         "overview": [
           "Looking for a job means the same search on three or four sites, the same post seen twice under different titles, and a browser full of tabs you meant to come back to. Deciding which posts are worth an application takes longer than finding them.",
-          "JobScout searches LinkedIn's public pages, without logging in, and the main local boards for one country at a time, in any of nine: Switzerland (jobs.ch, jobup.ch), Singapore (MyCareersFuture, JobStreet), Germany (Arbeitsagentur, StepStone), France (France Travail), the United Kingdom (Totaljobs, Reed), the United Arab Emirates (Bayt), Ireland (IrishJobs), Belgium and Austria (StepStone). Every job lands in one list on your computer, once, with a status you set: New, Saved, Applied or Hidden.",
-          "Each job can be scored against your profile by any OpenAI-compatible model, Mistral by default or ollama on your own machine. A score comes with a one-line verdict, the strengths and the gaps. Saved searches, called watches, run on their own while the app is open and notify you about new jobs above your threshold."
+          "JobScout searches LinkedIn's public pages, without logging in, and the main local boards for one country at a time, in any of eleven: Switzerland (jobs.ch, jobup.ch), Singapore (MyCareersFuture, JobStreet), Germany (Arbeitsagentur, StepStone), France (France Travail), the United Kingdom (Totaljobs, Reed), the United Arab Emirates (Bayt), Ireland (IrishJobs), Belgium and Austria (StepStone), Canada (Job Bank) and the United States (LinkedIn only). Every job lands in one list on your computer, once, with a status you set: New, Saved, Applied or Hidden.",
+          "Each job can be scored against your profile by api0, the default, in Europe, China or the United States, by ollama on your own machine, or by another OpenAI-compatible model. A score comes with a one-line verdict, the strengths and the gaps. Saved searches, called watches, run on their own while the app is open and notify you about new jobs above your threshold."
         ],
         "features": [
           {
@@ -1809,7 +1809,7 @@
           },
           {
             "title": "Scored against your profile",
-            "body": "Mistral by default or a local ollama model gives each job a score, a one-line verdict, its strengths and its gaps. The API key is read from your environment and never written to disk."
+            "body": "api0 by default, or a local ollama model, gives each job a score, a one-line verdict, its strengths and its gaps. api0 needs no API key: it runs on your licence's AI credits. If you set up another model, its key is read from your environment and never written to disk."
           },
           {
             "title": "Watches that notify you",
@@ -1823,7 +1823,7 @@
         "requirements": [
           "macOS (Apple Silicon or Intel), Windows 10 or 11 with the WebView2 Runtime, or Linux x86_64",
           "An internet connection. No LinkedIn or job-board account is needed",
-          "For scoring: a Mistral API key or another OpenAI-compatible endpoint, or ollama running locally",
+          "For scoring, one of: a Mayorana licence with AI credits, for api0 (the default, no API key), ollama running locally, or another OpenAI-compatible endpoint",
           "For JobStreet on Windows and Linux: Python with Camoufox (pip install -U camoufox && python -m camoufox fetch)"
         ],
         "faq": [
@@ -1833,11 +1833,11 @@
           },
           {
             "q": "Where are the jobs kept?",
-            "a": "On your computer, in JobScout's data folder, with one folder per country. Nothing is sent anywhere except the searches themselves and, if you score jobs, the job and your profile to the model you chose. With ollama, that stays on your machine too."
+            "a": "On your computer, in JobScout's data folder, with one folder per country. Nothing is sent anywhere except the searches themselves and, if you score jobs, the job and your profile to the model you chose: api0 by default, in the region you pick. With ollama, that stays on your machine too. If you turn on email for a watch, api0 also sends you its new jobs."
           },
           {
             "q": "Which countries are supported?",
-            "a": "Nine, on every plan: Switzerland (jobs.ch, jobup.ch), Singapore (MyCareersFuture, JobStreet), Germany (Arbeitsagentur, StepStone), France (France Travail), the United Kingdom (Totaljobs, Reed), the United Arab Emirates (Bayt), Ireland (IrishJobs), Belgium and Austria (StepStone), each with LinkedIn too. Each country is kept separately: switching unloads one and loads the other."
+            "a": "Eleven, on every plan: Switzerland (jobs.ch, jobup.ch), Singapore (MyCareersFuture, JobStreet), Germany (Arbeitsagentur, StepStone), France (France Travail), the United Kingdom (Totaljobs, Reed), the United Arab Emirates (Bayt), Ireland (IrishJobs), Belgium and Austria (StepStone) and Canada (Job Bank), each with LinkedIn too, and the United States, with LinkedIn only. Each country is kept separately: switching unloads one and loads the other."
           }
         ],
         "article_slug": "",

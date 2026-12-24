@@ -413,7 +413,7 @@ export const desktopToolsConfig: DesktopToolConfig[] = [
         { tool: 'get_job', tokens: 1400 },
       ],
     },
-    tech: 'Rust · Dioxus · Mistral / ollama · WebKit · Camoufox',
+    tech: 'Rust · Dioxus · api0 / ollama · WebKit · Camoufox',
     status: 'live',
     tags: ['ai'],
     applicationCategory: 'BusinessApplication',

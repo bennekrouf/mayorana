@@ -374,7 +374,12 @@ export function PlanPicker({ initial = null }: { initial?: PlanCatalogue | null 
                     <AppRow
                       key={id}
                       toolId={id}
-                      included={tools.some((tool) => tool.id === id) || NO_CREDIT_TOOLS.includes(id) || id === 'cvenom'}
+                      included={
+                        tools.some((tool) => tool.id === id) ||
+                        id === 'cvenom' ||
+                        // No Pro edition: in every plan.
+                        !desktopToolsConfig.find((tool) => tool.id === id)?.pro
+                      }
                       searches={desktopToolsConfig.find((tool) => tool.id === id)?.pro?.monthlySearches?.[plan.id]}
                       uses={id === 'cvenom' ? Math.floor(plan.monthly_credits / CVENOM_CV_CREDITS) : uses.get(id)}
                     />
@@ -410,8 +415,9 @@ export function PlanPicker({ initial = null }: { initial?: PlanCatalogue | null 
 
 /**
  * One app on a plan card: what the plan gives in it. JobScout's searches are
- * set by the plan; PublishKit and MiniCRM spend no credits; for the others, roughly what
- * a month's credits buy when spent on that app alone.
+ * set by the plan; NO_CREDIT_TOOLS spend no credits, so the row says what the
+ * plan unlocks; for the others, roughly what a month's credits buy when spent
+ * on that app alone.
  */
 function AppRow({
   toolId,
