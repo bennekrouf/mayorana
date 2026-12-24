@@ -287,7 +287,7 @@ export const desktopToolsConfig: DesktopToolConfig[] = [
         { tool: 'run_flow', tokens: 990 },
       ],
     },
-    tech: 'Rust · Dioxus · ollama / Mistral · git · gh',
+    tech: 'Rust · Dioxus · ollama / api0 / OpenAI-compatible · git · gh / az',
     status: 'live',
     tags: ['git'],
     downloads: [
