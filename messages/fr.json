@@ -337,7 +337,7 @@
     "minicrm_tagline": "Un cockpit hebdomadaire pour qui lance son activité seul : objectifs, actions, signaux et contacts",
     "minicrm_description": "Quatre tableaux répondent aux questions de la semaine : ce que vous vouliez faire, ce que vous avez vraiment fait, ce que vous avez remarqué et ce qu'il faut éclaircir. À côté, vos contacts de Lead à Client et tous ceux à relancer avant dimanche. Les billets publiés depuis PublishKit s'inscrivent d'eux-mêmes, et Claude peut lire et mettre à jour le cockpit.",
     "gitagent_tagline": "Graphe agentique pour les workflows de commit et de déploiement",
-    "gitagent_description": "Transforme un répertoire de travail modifié en pull request ouverte, une étape validée à la fois. Scanne votre dépôt, rédige un message de commit et une description de PR via un modèle ollama local ou Mistral, puis commit, push et ouvre la PR — mais rien ne touche l'historique git ni le remote sans un accord explicite à chaque étape validée.",
+    "gitagent_description": "Transforme un répertoire de travail modifié en pull request ouverte, une étape validée à la fois. Scanne votre dépôt, rédige un message de commit et une description de PR via un modèle ollama local, api0 ou un modèle hébergé de votre choix, puis commit, push et ouvre la PR — et par défaut, rien ne touche l'historique git ni le remote sans un accord explicite à chaque étape concernée.",
     "trackcut_tagline": "Découpez de longs enregistrements MP3/WAV en pistes, au clavier",
     "trackcut_description": "Chargez un live, une émission de radio ou une cassette numérisée et obtenez un fichier par morceau. La détection des silences propose les coupures, vous confirmez ou ajustez chacune à l'oreille, puis vous exportez : MP3 sans réencodage, ou MP3/FLAC/WAV avec normalisation du volume et tags ReplayGain. Récupère aussi l'audio d'un lien YouTube.",
     "intro": "Les applications de bureau se téléchargent directement depuis cette page, pour macOS, Linux et Windows. Elles sont gratuites pour un usage personnel, éducatif et non lucratif, et les entreprises achètent une licence. Chaque page d’outil donne ses notes de version, son code source et, pour la plupart, un skill Claude.",
@@ -1046,16 +1046,16 @@
       },
       "gitagent": {
         "seo_title": "GitAgent — Commits et pull requests par IA, sous contrôle",
-        "seo_description": "Du répertoire modifié à la pull request ouverte, une étape validée à la fois. Commits et PR rédigés par IA ; rien n'atteint git sans votre accord.",
+        "seo_description": "Du répertoire modifié à la pull request ouverte, une étape validée à la fois. Commits et PR rédigés par IA ; par défaut, rien n'atteint git sans votre accord.",
         "overview": [
           "La plupart des outils git dopés à l'IA ont le même défaut : soit ce sont des générateurs de texte qui vous rendent un message de commit à coller, soit ce sont des agents qui exécutent des commandes sur votre dépôt et vous préviennent après coup. Ni l'un ni l'autre n'est ce qu'on veut sur un dépôt qui compte.",
-          "GitAgent modélise le travail comme un graphe d'étapes — scanner l'arbre, rédiger le message de commit, committer, pousser, rédiger la description de PR, ouvrir la PR — et s'arrête à chacune. Vous voyez ce qu'il propose et quelle commande il va lancer avant qu'elle ne parte.",
-          "La rédaction peut tourner entièrement sur un modèle ollama local : le diff d'un dépôt privé ne quitte alors jamais votre machine. Mistral reste disponible si vous préférez un modèle hébergé."
+          "GitAgent modélise le travail comme un graphe d'étapes — scanner l'arbre, rédiger le message de commit, committer, pousser, rédiger la description de PR, ouvrir la PR — et, par défaut, s'arrête avant chacune de celles qui touchent git. Vous voyez ce qu'il propose et quelle commande il va lancer avant qu'elle ne parte.",
+          "La rédaction peut tourner entièrement sur un modèle ollama local : le diff d'un dépôt privé ne quitte alors jamais votre machine. Si vous préférez un modèle hébergé, choisissez api0, en Europe, en Chine ou aux États-Unis, ou votre propre clé pour OpenAI, Mistral, Cohere, Groq, OpenRouter ou toute API compatible OpenAI."
         ],
         "features": [
           {
             "title": "Validation à chaque étape",
-            "body": "Rien ne touche l'historique git ni le remote sans un accord explicite sur cette étape précise. L'agent propose ; vous validez."
+            "body": "Par défaut, rien ne touche l'historique git ni le remote sans un accord explicite sur cette étape précise. L'agent propose ; vous validez. Si vous préférez ne pas être sollicité, activez un « Trusted run » ou « Trust all »."
           },
           {
             "title": "Messages de commit issus du vrai diff",
@@ -1063,11 +1063,11 @@
           },
           {
             "title": "Descriptions de pull request",
-            "body": "Rédige le corps de la PR à partir des commits de la branche, puis ouvre la PR via le CLI gh."
+            "body": "Rédige le corps de la PR à partir des commits de la branche, puis ouvre la PR sur GitHub ou Azure DevOps."
           },
           {
             "title": "Support des modèles locaux",
-            "body": "Pointez l'app vers un modèle ollama tournant sur votre machine et le contenu d'un dépôt privé n'en sort jamais. Mistral est disponible comme alternative hébergée."
+            "body": "Pointez l'app vers un modèle ollama tournant sur votre machine et le contenu d'un dépôt privé n'en sort jamais. Des modèles hébergés sont aussi disponibles : api0, avec les crédits IA de votre forfait, ou un fournisseur dont vous avez une clé."
           },
           {
             "title": "Tout le chemin au même endroit",
@@ -1076,21 +1076,21 @@
         ],
         "requirements": [
           "macOS sur Apple Silicon, Windows, ou Linux x86_64",
-          "git, et le CLI GitHub (gh) authentifié, pour l'ouverture des pull requests",
-          "Soit ollama en local, soit une clé API Mistral"
+          "git et, pour ouvrir des pull requests, le CLI GitHub (gh) ou le CLI Azure (az) avec l'extension azure-devops, connecté à votre compte",
+          "Pour la rédaction par IA, au choix : ollama en local, api0 avec les crédits IA de votre licence, ou une clé API OpenAI, Mistral, Cohere, Groq, OpenRouter ou de toute API compatible OpenAI. Sans modèle, GitAgent compose un message simple à partir des fichiers modifiés"
         ],
         "faq": [
           {
             "q": "Peut-il pousser ou réécrire l'historique tout seul ?",
-            "a": "Non. Chaque étape qui touche l'historique git ou le remote est conditionnée à une validation explicite pour cette étape."
+            "a": "Pas sans votre autorisation. Par défaut, chaque étape qui touche l'historique git ou le remote attend votre accord. Un « Trusted run » valide ces étapes à votre place et s'arrête là où il faut quelqu'un, par exemple aux notes de version ou à un merge dont les vérifications échouent. « Trust all » fait de même pour tous les dépôts jusqu'à ce que vous le désactiviez, et ne s'arrête qu'à un merge dont la CI a échoué."
           },
           {
             "q": "Mon code part-il chez un tiers ?",
             "a": "Uniquement si vous choisissez un modèle hébergé. Avec un modèle ollama local, la rédaction se fait sur votre machine et le diff n'en sort pas."
           },
           {
-            "q": "Fonctionne-t-il avec GitLab ou Bitbucket ?",
-            "a": "La création de pull request passe par le CLI GitHub : l'ouverture de PR est donc limitée à GitHub aujourd'hui. Les étapes de commit et de push fonctionnent avec n'importe quel remote git."
+            "q": "Fonctionne-t-il avec Azure DevOps, GitLab ou Bitbucket ?",
+            "a": "Les pull requests fonctionnent avec GitHub, via le CLI gh, et avec Azure DevOps, via le CLI az et son extension azure-devops. Celles de GitLab et de Bitbucket ne sont pas prises en charge aujourd'hui, mais les étapes de commit et de push fonctionnent avec n'importe quel remote git."
           }
         ],
         "article_slug": "ai-commit-messages-without-giving-up-control-fr",
@@ -1113,7 +1113,7 @@
               ]
             },
             {
-              "feature": "S'arrête avant chaque commit, push et PR, en montrant la commande exacte",
+              "feature": "Par défaut, s'arrête avant chaque commit, push et PR, en montrant la commande exacte",
               "them": [
                 "Confirme le commit seulement",
                 null,
