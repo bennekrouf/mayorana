@@ -90,8 +90,9 @@ export interface PlanCatalogue {
  */
 export function creditUses(monthlyCredits: number, appUses: AppUse[]) {
   return appUses.flatMap(({ app, credits }) => {
-    // Apps without a Pro edition (ShipScreen) still spend credits.
     const tool = desktopToolsConfig.find((t) => (t.pro?.product ?? t.id) === app);
+    // The gateway may still price an app that spends no credits.
+    if (tool && NO_CREDIT_TOOLS.includes(tool.id)) return [];
     // A plan sets JobScout's searches outright; credits don't buy them.
     if (tool?.pro?.monthlySearches) return [];
     const count = credits > 0 ? Math.floor(monthlyCredits / credits) : 0;
@@ -115,10 +116,20 @@ export const PLAN_GROUPS = [
 ] as const;
 
 /**
- * Apps with no Pro edition and no AI to pay for: every plan includes them,
- * with no limit, so their row reads the same on every card.
+ * Apps that spend no credits, so their row says what the plan unlocks instead
+ * of a count. PublishKit and MiniCRM have no Pro edition: every plan includes
+ * them. The others have one that lifts a limit of the free version; none of
+ * them calls api0's AI (ShipScreen's AI screenshots run on the user's own
+ * fal.ai key).
  */
-export const NO_CREDIT_TOOLS: readonly string[] = ['publishkit', 'minicrm'];
+export const NO_CREDIT_TOOLS: readonly string[] = [
+  'shipscreen',
+  'surfacewatch',
+  'trackcut',
+  'spreadradar',
+  'publishkit',
+  'minicrm',
+];
 
 /** What a tailored CV costs in CVenom (backend-cvenom's cv_generation). */
 export const CVENOM_CV_CREDITS = 20;

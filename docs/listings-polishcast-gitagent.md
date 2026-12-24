@@ -26,13 +26,13 @@ Screen recordings with automatic zoom and a smooth cursor
 **Short description (160)**
 
 ```text
-Mac screen recorder that zooms in where you click, redraws a smooth cursor and cuts the silent pauses. Exports MP4 up to 4K, or GIF. 10 free exports.
+Mac screen recorder that zooms in where you click, redraws a smooth cursor and cuts the silent pauses. Exports MP4 up to 4K, or GIF. 10 free personal exports.
 ```
 
 **Medium description (260)**
 
 ```text
-PolishCast records your screen, then does the editing you'd rather skip: it zooms in where you clicked, redraws a smooth cursor, cuts silent pauses and adds a clean frame. Export MP4 up to 4K, or GIF. Free for 10 videos. Claude can run it too, through MCP.
+PolishCast records your screen, then does the editing you'd rather skip: it zooms in where you clicked, redraws a smooth cursor, cuts silent pauses and adds a frame. Export MP4 up to 4K, or GIF. 10 free videos for personal use. Works with Claude through MCP.
 ```
 
 **Long description**
@@ -52,7 +52,7 @@ PolishCast records the screen without the cursor and notes where the pointer goe
 
 Requires macOS 15 or later on Apple Silicon. A Windows build is available as a preview and has had little testing.
 
-Free: export 10 different videos, with no limit on recording or editing. Pro: export every video, from €9 a month, with every other Mayorana app included. A free sign-in is needed to download.
+Free for personal, educational and non-profit use: export 10 different videos, with no limit on recording or editing. Commercial use needs PolishCast Pro, from €9 a month, which exports every video and includes every other Mayorana app. A free sign-in is needed to download.
 ```
 
 **Champs**
@@ -61,8 +61,8 @@ Free: export 10 different videos, with no limit on recording or editing. Pro: ex
 |---|---|
 | Category | Video / Screen recording |
 | Platform | macOS (15+, Apple Silicon) |
-| Pricing | Freemium, from €9/month |
-| License | Proprietary (source-available, jamais « open source ») |
+| Pricing | Free for personal use (10 videos), Pro and commercial from €9/month |
+| License | Source-available, PolyForm Noncommercial 1.0.0 (jamais « open source ») |
 | Tags | screen recorder, screencast, auto zoom, cursor smoothing, product demo, video editor, gif, mcp |
 | Developer | Mayorana, Switzerland |
 | Source | https://github.com/bennekrouf/polishcast |
@@ -112,7 +112,7 @@ If you use Claude, it can also start a recording, set the zooms and export, thro
 
 Before you try it:
 - It needs macOS 15+ on Apple Silicon. The Windows build is a preview.
-- Recording and editing are free, and so are your first 10 exported videos.
+- For personal use, recording and editing are free, and so are your first 10 exported videos. Commercial use needs a paid plan.
 - You sign in to download.
 
 I'd like to know: which edit do you still end up doing by hand?
