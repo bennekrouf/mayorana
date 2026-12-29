@@ -22,7 +22,7 @@ export default function PrivacyFr() {
         <div className="container max-w-4xl mx-auto">
           <div>
             <h1 className="text-4xl font-bold mb-6">Politique de confidentialité</h1>
-            <p className="text-muted-foreground mb-8">Dernière mise à jour : 24 novembre 2026</p>
+            <p className="text-muted-foreground mb-8">Dernière mise à jour : 27 décembre 2026</p>
 
             <div className="prose prose-lg dark:prose-invert max-w-none space-y-8">
               <section>
@@ -169,10 +169,12 @@ export default function PrivacyFr() {
                   </li>
                   <li>
                     <strong>Les e-mails produit</strong> sont des conseils sur les apps, des rappels quand vos crédits
-                    s&apos;épuisent et un récapitulatif mensuel des nouvelles versions et articles, un par semaine au plus.
+                    s&apos;épuisent, un récapitulatif mensuel des nouvelles versions et articles, et jusqu&apos;à quatre
+                    e-mails après votre premier téléchargement d&apos;une app, pour savoir comment cela se passe&nbsp;; un
+                    par semaine au plus. Ces quatre e-mails s&apos;arrêtent dès que vous répondez.
                     Si vous avez acheté une formule, vous les recevez sauf si vous refusez, comme le droit suisse le permet
                     pour les clients existants. Les autres personnes ne les reçoivent qu&apos;après avoir coché la case qui
-                    les demande, sur la page des tarifs ou dans le formulaire des utilisateurs fondateurs.
+                    les demande, à la connexion, sur la page des tarifs ou dans le formulaire des utilisateurs fondateurs.
                   </li>
                 </ul>
                 <p className="mt-4">

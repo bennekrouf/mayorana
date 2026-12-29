@@ -1,5 +1,6 @@
 // Whether someone wants product emails: tips for the apps in their plan,
-// credit reminders and the monthly digest. Account emails (licence, receipts,
+// credit reminders, the monthly digest and the few emails after a first
+// download. Account emails (licence, receipts,
 // payment problems, a plan ending) are part of the service and go to every
 // subscriber whatever this says.
 //
@@ -17,7 +18,7 @@
 import { gatewayFetch } from './gateway';
 
 /** The page the choice was made on. */
-export type EmailConsentSource = 'pricing' | 'founding';
+export type EmailConsentSource = 'pricing' | 'founding' | 'sign-in';
 
 export interface EmailConsent {
   /** Their own choice, or null if they never made one. */

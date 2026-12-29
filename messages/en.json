@@ -287,6 +287,7 @@
     "emails_error": "Your choice couldn't be saved. Please try again in a moment."
   },
   "download_gate": {
+    "emails_label": "Send me product emails: tips for the apps, new releases, and a few messages asking how it's going. At most one a week, and you can unsubscribe from any of them.",
     "signin": "Sign in with Google and download",
     "signin_github": "Sign in with GitHub and download",
     "signin_microsoft": "Sign in with Microsoft and download",

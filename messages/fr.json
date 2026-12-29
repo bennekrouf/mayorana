@@ -287,6 +287,7 @@
     "emails_error": "Votre choix n'a pas pu être enregistré. Réessayez dans un instant."
   },
   "download_gate": {
+    "emails_label": "Envoyez-moi les e-mails produit : conseils sur les apps, nouvelles versions et quelques messages pour savoir si tout va bien. Un par semaine au plus, et vous pouvez vous désabonner depuis chacun.",
     "signin": "Se connecter avec Google et télécharger",
     "signin_github": "Se connecter avec GitHub et télécharger",
     "signin_microsoft": "Se connecter avec Microsoft et télécharger",

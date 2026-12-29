@@ -22,7 +22,7 @@ export default function PrivacyEn() {
         <div className="container max-w-4xl mx-auto">
           <div>
             <h1 className="text-4xl font-bold mb-6">Privacy Policy</h1>
-            <p className="text-muted-foreground mb-8">Last updated: 24 November 2026</p>
+            <p className="text-muted-foreground mb-8">Last updated: 27 December 2026</p>
 
             <div className="prose prose-lg dark:prose-invert max-w-none space-y-8">
               <section>
@@ -155,10 +155,11 @@ export default function PrivacyEn() {
                     you have a plan.
                   </li>
                   <li>
-                    <strong>Product emails</strong> are tips for the apps, reminders when your credits run low, and a
-                    monthly digest of new releases and articles, at most one a week. If you bought a plan, you get them
+                    <strong>Product emails</strong> are tips for the apps, reminders when your credits run low, a
+                    monthly digest of new releases and articles, and up to four emails after you first download an
+                    app, asking how it is going; at most one a week. Those four stop as soon as you reply. If you bought a plan, you get them
                     unless you say no, as Swiss law allows for existing customers. Anyone else gets them only after
-                    ticking the box that asks for them, on the pricing page or the founding-user form.
+                    ticking the box that asks for them, when signing in, on the pricing page or on the founding-user form.
                   </li>
                 </ul>
                 <p className="mt-4">
