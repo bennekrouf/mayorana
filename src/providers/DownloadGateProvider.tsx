@@ -14,6 +14,10 @@
 // A sign-in that is not for a download (the header's button, the founding
 // page) asks the same question once, if the account has no language yet: no
 // way in skips it.
+//
+// Both also carry the product-emails box (src/lib/email-consent.ts), unticked,
+// for whoever has not chosen yet. Asked here, after the sign-in, it works the
+// same for every provider, including those that leave the page.
 
 import React, {
   createContext,
@@ -32,6 +36,7 @@ import { MicrosoftIcon } from '@/components/auth/ProviderIcon';
 import { getLocalizedPath } from '@/lib/i18n-utils';
 import { useAuth, type SignInProvider } from '@/providers/AuthProvider';
 import { getUserPrefs, isSignedIn, signInToken, updateUserPrefs } from '@/lib/gateway';
+import { getEmailConsent, setEmailConsent } from '@/lib/email-consent';
 import { capture as captureAttribution, withAttribution } from '@/lib/attribution';
 import { trackDownload } from '@/lib/meta-pixel';
 import { park, takeParked } from '@/lib/parked';
@@ -157,6 +162,9 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   // A sign-in from anywhere else whose account has no language yet.
   const [askOnSignIn, setAskOnSignIn] = useState(false);
+  // The product-emails box: offered until they have chosen, never pre-ticked.
+  const [offerEmails, setOfferEmails] = useState(false);
+  const [wantsEmails, setWantsEmails] = useState(false);
   const languageChecked = useRef<string | null>(null);
   // Guards the resume-after-redirect path so it runs once, not on every
   // auth-state change.
@@ -201,8 +209,34 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
       .catch(() => {});
   }, [user]);
 
+  // Left out when their choice is unknown, or a plan already brings the emails.
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    getEmailConsent()
+      .then((consent) => !cancelled && setOfferEmails(consent.opt_in === null && !consent.receives))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      setOfferEmails(false);
+      setWantsEmails(false);
+    };
+  }, [user]);
+
+  // Only a yes is recorded: an unticked box is not a refusal.
+  const saveEmails = useCallback(async (chosen: DownloadLanguage) => {
+    if (!offerEmails || !wantsEmails) return;
+    try {
+      await setEmailConsent(true, 'sign-in', chosen);
+      setOfferEmails(false);
+    } catch (error) {
+      console.warn('[DownloadGate] could not save the email choice:', error);
+    }
+  }, [offerEmails, wantsEmails]);
+
   const saveLanguage = async () => {
     setBusy(true);
+    await saveEmails(language);
     try {
       await updateUserPrefs({ language });
     } catch (error) {
@@ -218,7 +252,10 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     // the person is waiting on a click.
     const [signed] = await Promise.all([
       signedBuildLink(request.href),
-      Promise.race([recordDownload(request, chosen), new Promise((r) => setTimeout(r, 2500))]),
+      Promise.race([
+        Promise.all([recordDownload(request, chosen), saveEmails(chosen)]),
+        new Promise((r) => setTimeout(r, 2500)),
+      ]),
     ]);
     if (!signed) {
       // The sign-in did not hold (expired, or refused by the gateway): ask again.
@@ -230,7 +267,7 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     setPending(null);
     setStage('signin');
     setBusy(false);
-  }, []);
+  }, [saveEmails]);
 
   /** Signed in: open the panel on the language step, preset to their last choice. */
   const askLanguage = useCallback((request: DownloadRequest) => {
@@ -310,6 +347,10 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
     void deliver(pending, language);
   };
 
+  const emails = offerEmails && (
+    <EmailsChoice checked={wantsEmails} onChange={setWantsEmails} disabled={busy} />
+  );
+
   return (
     <DownloadGateContext.Provider value={{ requestDownload }}>
       {children}
@@ -320,13 +361,14 @@ export function DownloadGateProvider({ children }: { children: ReactNode }) {
           stage={stage}
           language={language}
           onLanguage={setLanguage}
+          emails={emails}
           onSignIn={handleSignIn}
           onDownload={handleDownload}
           onClose={() => { if (!busy) { setPending(null); setStage('signin'); } }}
         />
       )}
       {askOnSignIn && !pending && user && (
-        <LanguagePrompt language={language} busy={busy} onLanguage={setLanguage} onSave={saveLanguage} />
+        <LanguagePrompt language={language} busy={busy} onLanguage={setLanguage} emails={emails} onSave={saveLanguage} />
       )}
     </DownloadGateContext.Provider>
   );
@@ -338,6 +380,7 @@ function DownloadGatePanel({
   stage,
   language,
   onLanguage,
+  emails,
   onSignIn,
   onDownload,
   onClose,
@@ -347,6 +390,7 @@ function DownloadGatePanel({
   stage: Stage;
   language: DownloadLanguage;
   onLanguage: (language: DownloadLanguage) => void;
+  emails: ReactNode;
   onSignIn: (provider: SignInProvider) => void;
   onDownload: () => void;
   onClose: () => void;
@@ -424,6 +468,7 @@ function DownloadGatePanel({
           <>
             <p className="text-sm text-muted-foreground leading-relaxed mb-5">{t('language_body')}</p>
             <LanguageChoice language={language} onLanguage={onLanguage} disabled={busy} />
+            {emails}
             <button
               type="button"
               onClick={onDownload}
@@ -506,6 +551,30 @@ function LanguageChoice({
   );
 }
 
+function EmailsChoice({
+  checked,
+  onChange,
+  disabled,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled: boolean;
+}) {
+  const t = useTranslations('download_gate');
+  return (
+    <label className="flex items-start gap-3 mb-6 cursor-pointer">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        disabled={disabled}
+        className="mt-0.5 h-4 w-4 flex-shrink-0 accent-primary disabled:opacity-60"
+      />
+      <span className="text-sm text-muted-foreground leading-relaxed">{t('emails_label')}</span>
+    </label>
+  );
+}
+
 /**
  * The language question after a sign-in that was not for a download. No close
  * button and no Escape: it is one click, English already chosen.
@@ -514,11 +583,13 @@ function LanguagePrompt({
   language,
   busy,
   onLanguage,
+  emails,
   onSave,
 }: {
   language: DownloadLanguage;
   busy: boolean;
   onLanguage: (language: DownloadLanguage) => void;
+  emails: ReactNode;
   onSave: () => void;
 }) {
   const t = useTranslations('download_gate');
@@ -538,6 +609,7 @@ function LanguagePrompt({
         </h2>
         <p className="text-sm text-muted-foreground leading-relaxed mb-5">{t('language_prompt_body')}</p>
         <LanguageChoice language={language} onLanguage={onLanguage} disabled={busy} />
+        {emails}
         <button
           type="button"
           onClick={onSave}
